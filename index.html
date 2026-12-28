@@ -803,18 +803,18 @@ a.b{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;tex
 #next .row{margin-top:10px;flex-wrap:nowrap}#next .row .b{flex:1;padding:0 8px}
 /* Planung auf breitem Bildschirm: Werkzeuge links, Arbeitsbereich rechts, Höhenprofil unten */
 @media(min-width:900px){
-.plan #map{left:84px;right:430px}.plan.hp #map{bottom:150px}
+.plan #map{left:84px;right:var(--rw)}.plan.hp #map{bottom:150px}
 .plan .leaflet-bottom{bottom:0}
 .plan #bar{top:0;right:auto;width:84px;padding:0}
 .plan #tools{flex-direction:column}.plan #tools button{flex:none;height:72px}
 .plan #pick{position:absolute;left:94px;top:172px;width:350px;border:0;border-radius:10px;box-shadow:0 2px 10px #0005}
 .plan .signs{max-height:calc(100vh - 570px);min-height:170px}
-.plan #top{left:94px;right:auto;width:380px}.plan #side{right:440px}
+.plan #top{left:94px;right:auto;width:380px}.plan #side{right:calc(var(--rw) + 14px)}
 .plan #mode,.plan #ui{display:inline-flex;vertical-align:top}.plan #mode{margin-left:8px}
 .plan #mode button,.plan #ui button{padding:0 9px;font-size:14px}
-.plan #sheet{left:auto;right:0;top:0;bottom:0;width:430px;max-height:none;border-radius:0;box-shadow:-1px 0 0 var(--line)}
-.plan #toast{left:auto;right:440px;translate:none;max-width:420px;bottom:30px}.plan.hp #toast{bottom:180px}
-.plan.hp #prof{display:block;position:absolute;left:84px;right:430px;bottom:0;height:150px;background:var(--bg)}
+.plan #sheet{left:auto;right:0;top:0;bottom:0;width:var(--rw);max-height:none;border-radius:0;box-shadow:-1px 0 0 var(--line)}
+.plan #toast{left:auto;right:calc(var(--rw) + 14px);translate:none;max-width:420px;bottom:30px}.plan.hp #toast{bottom:180px}
+.plan.hp #prof{display:block;position:absolute;left:84px;right:var(--rw);bottom:0;height:150px;background:var(--bg)}
 #prof svg{width:100%;height:100%;display:block;cursor:crosshair}#prof text{fill:var(--ink);font-size:13px}
 }
 .feld #sheet:not([hidden])~#toast{top:auto;bottom:calc(var(--bar) + 12px + env(safe-area-inset-bottom));max-width:calc(100% - 20px)}#l-act{margin-top:4px;position:sticky;top:60px;background:var(--bg);padding:6px 0;z-index:1}.b:disabled{opacity:.5;cursor:default}#list input.del{accent-color:#b3171c}
@@ -853,7 +853,7 @@ a.b{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;tex
 #pick{border-top:4px solid var(--mode)!important}#sheet header{border-top:4px solid var(--mode);margin-inline:-16px;padding-inline:16px}
 .mk.dim{opacity:.6;filter:grayscale(1)}
 @media(max-width:379px){.k{display:none}}
-@media(min-width:900px){.plan #frame{left:84px;right:430px;bottom:0}.plan.hp #frame{bottom:150px}.plan #top{width:430px}.plan #ui button{padding:0 10px}}
+@media(min-width:900px){.plan #frame{left:84px;right:var(--rw);bottom:0}.plan.hp #frame{bottom:150px}.plan #top{width:430px}.plan #ui button{padding:0 10px}}
 .rseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}.rseg button{padding:0 10px;border-radius:0;font-size:14px;font-weight:600;min-height:42px;border-bottom:4px solid var(--c)}.rseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#sheet>.rseg{margin-bottom:10px}
 .mk u{position:absolute;left:-6px;bottom:-5px;min-width:17px;height:17px;border-radius:4px;background:#141414;color:#fff;border:1px solid #fff;font:700 11px/15px sans-serif;text-align:center;text-decoration:none}
 .kn{background:none;border:0}.kn div{width:30px;height:30px;border-radius:50%;background:#fff;color:#141414;border:4px solid #141414;font:700 15px/22px sans-serif;text-align:center;box-shadow:0 1px 5px #0008}.kn div::after{content:'';position:absolute;left:13.5px;top:29px;width:3px;height:19px;background:#141414}
@@ -861,6 +861,13 @@ a.b{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;tex
 .kn.must div{border-color:#d8232a}.kn.look div{border-color:#f07d00}.kn.ok div{border-color:#2e9e45}.kn.ck div{background:#2e9e45;color:#fff}.kn.ck div::before{content:'✓';position:absolute;right:-7px;top:-8px;width:17px;height:17px;border-radius:50%;background:#fff;color:#1f7a3a;font:700 12px/17px sans-serif}
 .vb{flex:none;border-radius:6px;padding:2px 9px;font-size:14px;line-height:22px;color:#fff;align-self:start}.vb.must{background:#d8232a}.vb.look{background:#f07d00;color:#141414}.vb.ok{background:#1f7a3a}
 .chg{margin:8px 0 0;padding:8px 10px;background:var(--soft);border-radius:8px}.kx .meta{margin:0}#dayc{padding:0 14px;min-height:44px;font-weight:600;background:#141414;color:#fff;margin-top:8px}.mob #dayc{margin:0}.max #dayc{display:none}
+:root{--rw:430px}#grip{display:none}
+@media(min-width:900px){.plan #grip{display:block;position:absolute;z-index:1150;top:0;bottom:0;right:calc(var(--rw) - 5px);width:10px;cursor:col-resize;touch-action:none}
+.plan #grip::after{content:'';position:absolute;inset:0 4px;background:var(--line)}.plan #grip:hover::after,.drag #grip::after,.plan #grip:focus-visible::after{inset:0 3px;background:#1769c2}
+.plan #tab{position:absolute;top:50%;right:5px;translate:0 -50%;width:24px;min-height:64px;padding:0;display:grid;place-items:center;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;box-shadow:-2px 1px 5px #0003}.plan #tab svg{width:18px;height:18px}
+.plan.np #grip{cursor:default;right:-5px}.plan.np #grip::after{display:none}.plan.np #tab{background:#141414;color:#ffd500}.plan.np #tab svg{transform:rotate(180deg)}}
+#sheet header .x{width:46px;padding:0;font-size:24px;line-height:1;flex:none}
+.drag,.drag *{user-select:none!important;cursor:col-resize!important}
 </style>
 </head>
 <body>
@@ -881,6 +888,7 @@ a.b{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;tex
 <button id="full" class="mo" aria-label="Karte gross anzeigen" aria-pressed="false"><svg class="i"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
 <div id="bar"><div id="pick" hidden></div><div id="tools"></div></div>
+<div id="grip" role="separator" aria-orientation="vertical" aria-label="Breite des rechten Bereichs" tabindex="0"><button id="tab" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <section id="sheet" class="card" role="dialog" aria-labelledby="sh" hidden></section>
 <div id="toast" role="status" hidden></div>
 <input id="file" type="file" multiple hidden>
@@ -903,7 +911,7 @@ const EMOJIS=['📍','⭐','❤️','👍','❓','⚠️','🚧','⛔','🅿️'
 const COLORS={Rot:'#d8232a',Orange:'#f07d00',Gelb:'#ffd500','Grün':'#2e9e45',Blau:'#1769c2',Violett:'#8a3fa8',Schwarz:'#222222',Weiss:'#ffffff'};
 const BASES=[['ch.swisstopo.pixelkarte-grau','Landeskarte grau'],['ch.swisstopo.pixelkarte-farbe','Landeskarte farbig'],['ch.swisstopo.swissimage','Luftbild']];
 const OVERS=[['ch.swisstopo.swisstlm3d-wanderwege','Wanderwege'],['ch.astra.veloland','Veloland Schweiz'],['ch.bav.haltestellen-oev','öV-Haltestellen']];
-const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'',version:'1.17',datum:'26.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
+const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'lukas.zemp@gmail.com',version:'1.18',datum:'28.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
 const POS_TOL=10; // Meter, ab denen eine Position als verschoben gilt
 // =====================================================================
 const NORES=new Set(SIGNS.find(g=>g[0]==='Distanzen')[1].map(x=>x[0])); // Start, Ziel, Distanzen und höchster Punkt ohne Reserve
@@ -939,7 +947,7 @@ const cleanProj=p=>({app:'streckenplaner',id:str(p.id||nid(),60),name:str(p.name
  reserve:p.reserve!==false,resPct:Math.max(0,num(p.resPct,10)),items:(p.items||[]).map(clean).filter(Boolean).map(o=>{if(!(p.v>=3)&&o.type==='sign'&&(o.sign==='start'||o.sign==='ziel')){o.stage='';o.tm=o.sign==='start'?0:1e12}return o})});
 const cleanTrack=t=>(Array.isArray(t)?t:[]).filter(p=>Array.isArray(p)&&okLL(p[0],p[1])).map(p=>[+p[0],+p[1],p[2]==null?null:num(p[2],null)]);
 let proj=cleanProj(load('sp.proj',null)||{items:load('kn.items',[])}),track=cleanTrack(load('sp.track',[]));
-const set={base:BASES[0][0],overs:[],names:true,kms:true,zoom:false,hint:true,mini:false,view:[46.82,8.2,8],color:{...START},emoji:EMOJIS[0],sign:'r1',kind:'flag',many:false,signs:[],mode:innerWidth>=900?'soll':'ist',ui:innerWidth>=900?'plan':'feld',radius:50,speak:true,onlyOpen:true,tol:20,day:'all',...load('sp.set',{})};if(!set.grey){set.grey=true;set.base=BASES[0][0]}
+const set={base:BASES[0][0],overs:[],names:true,kms:true,zoom:false,hint:true,mini:false,view:[46.82,8.2,8],color:{...START},emoji:EMOJIS[0],sign:'r1',kind:'flag',many:false,signs:[],mode:innerWidth>=900?'soll':'ist',ui:innerWidth>=900?'plan':'feld',radius:50,speak:true,onlyOpen:true,tol:20,day:'all',panel:true,rw:430,...load('sp.set',{})};if(!set.grey){set.grey=true;set.base=BASES[0][0]}
 const me=load('sp.me',null)||{id:crypto.randomUUID?.()||nid(),name:''};store('sp.me',me);
 // Fach 1 ist die aktive Strecke (proj.act), Fach 2 die andere. on(r,f) rechnet kurz mit Strecke r.
 const alt={track:cleanTrack(load('sp.track2',[])),cum:[0],total:0};
@@ -1103,7 +1111,7 @@ const make=(p,done)=>{const o=clean({planned:true,r:proj.act,color:set.color[p.t
 const tick=(o,on)=>{o.done=on;if(on){o.doneAt=Date.now();o.doneBy=me.name;if(o.iqty==null)o.iqty=o.qty}else{o.doneAt=0;o.doneBy='';o.iqty=null;o.ilat=o.ilng=null}o.up=Date.now()};
 const place=(lat,lng)=>{const many=tool==='sign'&&set.many,l=many?set.signs.filter(k=>Object.hasOwn(SN,k)):[set.sign];if(!l.length)return toast('Bitte zuerst ein oder mehrere Schilder auswählen.');const grp=l.length>1?nid():'',os=l.map(k=>make({type:tool,sign:k,lat,lng,grp},set.mode!=='soll')),o=os[0];save();
  const undo=()=>{if(os.some(x=>x.id===openId))close();os.forEach(x=>{x.del=true;touch(x)});redraw()},msg=os.length>1?`Schilder gesetzt: ${os.length}`:`${name(o)} gesetzt`;
- if(docked()){edit(o.id);toast(msg,'Rückgängig',undo)}else{drawMark(o);profile();toast(msg,'Bearbeiten',()=>edit(o.id),'Rückgängig',undo)}};
+ if(docked()&&!$('sheet').hidden){edit(o.id);toast(msg,'Rückgängig',undo)}else{drawMark(o);profile();toast(msg,'Bearbeiten',()=>edit(o.id),'Rückgängig',undo)}};
 map.on('click',e=>{const{lat,lng}=e.latlng;if(!tool||(!docked()&&!$('sheet').hidden)){$('hits').hidden=true;close();return}
  if(cut(tool)){const i=tool==='move'?proj.stages.findIndex(q=>q.id===moveId):-1,a=i<0?0:from(i),z=i<0?total:proj.stages[i+1]?.end??total,n=near(lat,lng,a,z),m=Math.max(a,Math.min(z,n.m)),px=map.latLngToContainerPoint(at(m)).distanceTo(e.containerPoint),u=snap();
   if(px>40)return toast(i<0?'Bitte näher an der Strecke tippen.':'Bitte zwischen den beiden Nachbargrenzen auf die Strecke tippen.');
@@ -1132,8 +1140,8 @@ const geoUrl=(lat,lng)=>{const[E,N]=lv95(lat,lng);return`https://map.geo.admin.c
 const itemText=o=>{const[a,b]=posOf(o),[E,N]=lv95(a,b),s=stageOf(o),n=nearOf(o);return[`${kind(o)}${o.title?': '+o.title:''}${o.type==='sign'&&o.qty>1?` (${o.qty} Stück)`:''}`,o.text,mates(o).length>1&&'Am gleichen Punkt: '+mates(o).filter(x=>x!==o).map(name).join(', '),`Projekt: ${proj.name}${s?`, ${rp(o.r)}${s.name}, km ${(n.m/1000).toFixed(2)}`:''}`,`LV95: ${fmt(E)} / ${fmt(N)}`,`WGS84: ${a.toFixed(6)}, ${b.toFixed(6)}`,geoUrl(a,b),`https://www.google.com/maps?q=${a.toFixed(6)},${b.toFixed(6)}`].filter(Boolean).join('\n')};
 
 // ---- Seitenblatt ----
-const sheet=(title,...kids)=>{const s=$('sheet');s.replaceChildren(el('header',{},el('h2',{id:'sh',textContent:title}),btn('Schliessen',close)),...kids.filter(Boolean));s.hidden=false;s.scrollTop=0;overview=false};
-function close(){rec?.stop();const o=openId;openId=null;if(o){marks.get(o)?.dragging?.disable();const i=proj.items.find(x=>x.id===o);if(i)drawMark(i)}$('sheet').hidden=true;overview=false;queueMicrotask(()=>{if($('sheet').hidden)docked()?list(true):field()});profile()}
+const sheet=(title,...kids)=>{const s=$('sheet');s.replaceChildren(el('header',{},el('h2',{id:'sh',textContent:title}),btn('Schliessen',close)),...kids.filter(Boolean));s.hidden=false;s.scrollTop=0;overview=false;sizing()};
+function close(){rec?.stop();const o=openId;openId=null;if(o){marks.get(o)?.dragging?.disable();const i=proj.items.find(x=>x.id===o);if(i)drawMark(i)}$('sheet').hidden=true;overview=false;queueMicrotask(()=>{if($('sheet').hidden)docked()&&set.panel?list(true):field();sizing()});profile()}
 function together(o){const m=mates(o).filter(shown1),box=el('div');let l=[];
  if(m.length>1)box.append(el('div',{className:'f',style:'font-weight:600;margin:12px 0 4px',textContent:`Schilder an diesem Punkt: ${m.length}`}),el('div',{className:'signs chips'},...m.map(x=>{const b=el('button',{type:'button',title:kind(x),'aria-label':kind(x),'aria-pressed':String(x===o)},svg(signSvg(x.sign)));b.onclick=()=>x!==o&&edit(x.id);return b})),
   el('div',{className:'row',style:'margin-top:6px'},btn('Alle erledigt',()=>{m.forEach(x=>x.done||tick(x,true));save();drawMark(o);drawDev();edit(o.id)}),btn('Dieses Schild vom Punkt lösen',()=>{const g=o.grp,t=m.filter(x=>x!==o);o.grp='';touch(o);if(t.length===1)t[0].grp='',touch(t[0]);mark1(o);t.forEach(mark1);edit(o.id);toast('Gelöst. Das Schild lässt sich jetzt einzeln verschieben.')})));
@@ -1294,7 +1302,7 @@ function list(keep){if(!keep){sel=null;tidy();close()}const old=keep&&overview?[
    d.disabled=t.disabled=!hit.length;act.replaceChildren(t,d,btn(every?'Keine auswählen':'Alle auswählen',()=>{sel=new Set(every?[]:r.map(o=>o.id));draw()}),btn('Abbrechen',()=>{sel=null;draw()}))};bar();
   ul.replaceChildren(...r.map(o=>sel?selRow(o,bar):row(o,subT(o))));if(!r.length)ul.append(el('li',{textContent:all.length?'Kein Eintrag passt.':'Noch keine Einträge. Unten «Schild» oder «Markierung» wählen und auf die Karte tippen.'}))};
  ul.addEventListener('ticked',draw);if(!groups().some(s=>s.id===lf.s))lf.s='';draw();
- sheet('Einträge',q,rlen()>0&&el('div',{style:'margin-top:8px'},select('f-ls',[['','Alle Teilabschnitte'],...groups().map(s=>[s.id,s.name])],lf.s,v=>{lf.s=v;draw()})),check('f-open','Nur offene anzeigen',lf.open,v=>{lf.open=v;draw()}),pr,act,ul);if(keep){$('sheet').querySelector('header button').remove();$('sheet').scrollTop=old[1];overview=true}}
+ sheet('Einträge',q,rlen()>0&&el('div',{style:'margin-top:8px'},select('f-ls',[['','Alle Teilabschnitte'],...groups().map(s=>[s.id,s.name])],lf.s,v=>{lf.s=v;draw()})),check('f-open','Nur offene anzeigen',lf.open,v=>{lf.open=v;draw()}),pr,act,ul);if(keep){{const x=btn('×',()=>panel(false),'b x');x.setAttribute('aria-label','Bereich ausblenden');$('sheet').querySelector('header button').replaceWith(x)}$('sheet').scrollTop=old[1];overview=true}}
 function deviation(){const it=live().filter(o=>status(o)[1]!=='✓'),c={};live().forEach(o=>{const k=status(o)[1];c[k]=(c[k]||0)+1});
  sheet('Abweichung Soll / Ist',el('p',{style:'margin:0',textContent:`Wie geplant: ${c['✓']||0}. Offen: ${c['–']||0}. Abweichend: ${c['!']||0}. Zusätzlich: ${c['+']||0}.`}),el('ul',{id:'list'},...it.map(o=>row(o,status(o)[2]+(stageOf(o)?', '+rp(o.r)+stageOf(o).name:'')))),!it.length&&el('p',{textContent:'Keine Abweichungen.'}),el('p',{className:'meta',textContent:`Positionen gelten ab ${POS_TOL} m Unterschied als verschoben. Mengen im Vergleich: siehe Material.`}))}
 
@@ -1347,7 +1355,7 @@ function project(){tidy();close();
   el('p',{className:'meta',textContent:'Alles liegt nur in diesem Browser. Andere öffnen die Projektdatei auf ihrem Gerät, und beide Stände lassen sich zusammenführen.'}),
   el('h3',{textContent:'Team'}),el('div',{className:'row',style:'margin-top:6px'},btn('Personen und Teams',team),btn('Nachricht schreiben',message)),
   el('h3',{textContent:'Annäherungsalarm'}),lab('Auslösen ab Distanz in Metern','p-rad'),input('p-rad',set.radius,v=>{set.radius=Math.max(10,num(v,50));saveSet()},{type:'number',min:10,max:1000,step:10}),check('p-speak','Eintrag vorlesen',set.speak,v=>{set.speak=v;saveSet()}),check('p-only','Nur bei offenen Einträgen',set.onlyOpen,v=>{set.onlyOpen=v;saveSet()}),el('div',{className:'row',style:'margin-top:4px'},btn('Ton testen',()=>{beep();if(set.speak)say('Pfeil rechts in 40 Metern')})),
-  docked()&&el('p',{className:'meta',textContent:'Tastenkürzel: S Schild, M Markierung, T Strecke teilen, E Teilabschnitte, L Liste, K Überschneidungen, Entf geöffneten Eintrag löschen, Esc abbrechen. Dateien lassen sich ins Fenster ziehen.'}),el('h3',{textContent:'Neu beginnen'}),el('div',{className:'row',style:'margin-top:6px'},btn('Neue Strecke',async()=>{if(!await keep())return;const u=snap(),k0={teams:proj.teams,people:proj.people,mats:proj.mats};proj=cleanProj(k0);track=[];alt.track=[];prep();save();saveTrack();redraw();project();toast('Neue Strecke angelegt','Rückgängig',()=>{u();project()})},'b d')),el('div',{className:'row',style:'border-top:1px solid var(--line);padding-top:12px;margin-top:20px'},btn('Impressum',impressum)))}
+  docked()&&el('p',{className:'meta',textContent:'Tastenkürzel: S Schild, M Markierung, T Strecke teilen, E Teilabschnitte, L Liste, K Überschneidungen, P rechten Bereich ein- oder ausblenden, Entf geöffneten Eintrag löschen, Esc abbrechen. Dateien lassen sich ins Fenster ziehen.'}),el('h3',{textContent:'Neu beginnen'}),el('div',{className:'row',style:'margin-top:6px'},btn('Neue Strecke',async()=>{if(!await keep())return;const u=snap(),k0={teams:proj.teams,people:proj.people,mats:proj.mats};proj=cleanProj(k0);track=[];alt.track=[];prep();save();saveTrack();redraw();project();toast('Neue Strecke angelegt','Rückgängig',()=>{u();project()})},'b d')),el('div',{className:'row',style:'border-top:1px solid var(--line);padding-top:12px;margin-top:20px'},btn('Impressum',impressum)))}
 function impressum(){tidy();close();const I=IMPRESSUM,link=(t,h)=>el('a',{href:h,target:'_blank',rel:'noopener',textContent:t}),p=(...k)=>el('p',{style:'margin:4px 0 0'},...k);let n=0;
  const v=el('button',{type:'button',id:'ver',textContent:`Version ${I.version}, ${I.datum}`,onclick:()=>{if(++n>=5){n=0;ride()}}});
  sheet('Impressum',el('p',{id:'credit'},el('span',{textContent:'Idee | Konzept | Realisierung'}),el('b',{textContent:I.name})),I.adresse&&p(I.adresse),I.email&&p(link(I.email,'mailto:'+I.email)),
@@ -1424,6 +1432,20 @@ function profile(){const box=$('prof'),e=track.filter(p=>p[2]!=null).length,on=d
  g.onmousemove=e=>{const m=M(e);g.querySelector('#pl').setAttribute('d',`M${N(X(m))} ${y0}V${y1}`);g.querySelector('#pk text')?.setAttribute('visibility','hidden');g.querySelector('#pt').textContent=`${stageAt(m).name}, km ${(m/1000).toFixed(1)}, ${Math.round(E(m))} m`;hov?.remove();hov=L.circleMarker(at(m),{radius:8,color:'#141414',weight:3,fillColor:'#ffd500',fillOpacity:1,interactive:false}).addTo(map)};
  g.onmouseleave=()=>{hov?.remove();hov=null;g.querySelector('#pl').setAttribute('d','');g.querySelector('#pt').textContent='';g.querySelector('#pk text')?.removeAttribute('visibility')};g.onclick=e=>map.panTo(at(M(e)))}
 
+// ---- Rechter Bereich am Desktop: Breite ziehen, ein- und ausblenden ----
+const RW=430,rwMax=()=>Math.max(320,Math.min(1000,innerWidth-84-420)),rwFit=v=>Math.round(Math.max(320,Math.min(rwMax(),v)));let rwNow='';
+const sizing=()=>{const on=docked()&&!$('sheet').hidden,v=on?rwFit(set.rw)+'px':'0px',g=$('grip');$('tab').setAttribute('aria-label',on?'Rechten Bereich ausblenden':'Rechten Bereich einblenden');$('tab').title=on?'Ausblenden (P)':'Einblenden (P)';
+ document.documentElement.classList.toggle('np',!on);g.setAttribute('aria-valuemin',320);g.setAttribute('aria-valuemax',rwMax());g.setAttribute('aria-valuenow',on?rwFit(set.rw):0);
+ if(v===rwNow)return;rwNow=v;document.documentElement.style.setProperty('--rw',v);map.invalidateSize({pan:false});profile()};
+function panel(on){set.panel=on;saveSet();if(on)list(true);else close()}
+$('tab').onclick=()=>panel($('sheet').hidden);
+{const g=$('grip');let x0=null,w0=0,raf=0;
+ g.onpointerdown=e=>{if(e.target.closest('#tab')||$('sheet').hidden)return;x0=e.clientX;w0=rwFit(set.rw);g.setPointerCapture(e.pointerId);document.documentElement.classList.add('drag');e.preventDefault()};
+ g.onpointermove=e=>{if(x0==null)return;set.rw=rwFit(w0+x0-e.clientX);cancelAnimationFrame(raf);raf=requestAnimationFrame(sizing)};
+ g.onpointerup=g.onpointercancel=()=>{if(x0==null)return;x0=null;document.documentElement.classList.remove('drag');cancelAnimationFrame(raf);sizing();saveSet()};
+ g.ondblclick=e=>{if(e.target.closest('#tab'))return;set.rw=RW;sizing();saveSet()};
+ g.onkeydown=e=>{const d={ArrowLeft:20,ArrowRight:-20}[e.key];if(!d||e.target!==g||$('sheet').hidden)return;e.preventDefault();set.rw=rwFit(rwFit(set.rw)+d);sizing();saveSet()}}
+
 // ---- Umschalter ----
 const finder=on=>{const c=document.documentElement.classList;c.toggle('find',on);$('find').setAttribute('aria-pressed',String(on));if(on)$('q').focus();else $('hits').hidden=true};
 $('find').onclick=()=>finder(!document.documentElement.classList.contains('find'));
@@ -1431,14 +1453,14 @@ const big=on=>{const c=document.documentElement.classList;if(c.contains('max')==
  try{if(on)document.documentElement.requestFullscreen?.()?.catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}};
 $('full').onclick=()=>big(!document.documentElement.classList.contains('max'));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)big(false)});
-const layout=()=>{const c=document.documentElement.classList;document.querySelector('meta[name=theme-color]').content=set.ui==='feld'?'#141414':'#ffd500';c.toggle('feld',set.ui==='feld');c.toggle('plan',set.ui!=='feld');c.toggle('mob',!docked());c.toggle('zoomkeys',!!set.zoom);if(docked()){big(false);finder(false)}for(const k of['plan','feld'])$('ui-'+k).setAttribute('aria-pressed',String(k===set.ui));map.invalidateSize({pan:false});profile();field()};
+const layout=()=>{const c=document.documentElement.classList;document.querySelector('meta[name=theme-color]').content=set.ui==='feld'?'#141414':'#ffd500';c.toggle('feld',set.ui==='feld');c.toggle('plan',set.ui!=='feld');c.toggle('mob',!docked());c.toggle('zoomkeys',!!set.zoom);if(docked()){big(false);finder(false)}for(const k of['plan','feld'])$('ui-'+k).setAttribute('aria-pressed',String(k===set.ui));map.invalidateSize({pan:false});sizing();profile();field()};
 const setUi=u=>{if(u===set.ui)return;choose(null);set.ui=u;close();layout();setMode(u==='feld'?'ist':'soll');
  if(u==='feld'){follow=true;if(watch==null&&(total||live().length))$('walk').click()}else if(watch!=null)$('walk').click()};
 $('ui-plan').onclick=()=>setUi('plan');$('ui-feld').onclick=()=>setUi('feld');
-wide.addEventListener('change',()=>{close();layout();drawAll()});addEventListener('resize',()=>{map.invalidateSize({pan:false});profile();field()});
+wide.addEventListener('change',()=>{close();layout();drawAll()});addEventListener('resize',()=>{sizing();map.invalidateSize({pan:false});profile();field()});
 // Desktop: Datei hineinziehen und Tastenkürzel
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length){want='';$('file').files=e.dataTransfer.files;$('file').dispatchEvent(new Event('change'))}});
-addEventListener('keydown',e=>{if(set.ui!=='plan'||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select'))return;({delete:()=>{const o=live().find(x=>x.id===openId);o&&remove([o])},s:()=>BAR.sign[1](),m:()=>BAR.mark[1](),e:()=>stages(),l:()=>list(),t:()=>total&&choose('split'),k:()=>two()&&crossing()}[e.key.toLowerCase()]||(()=>{}))()});
+addEventListener('keydown',e=>{if(set.ui!=='plan'||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select'))return;({delete:()=>{const o=live().find(x=>x.id===openId);o&&remove([o])},s:()=>BAR.sign[1](),m:()=>BAR.mark[1](),e:()=>stages(),l:()=>list(),t:()=>total&&choose('split'),k:()=>two()&&crossing(),p:()=>docked()&&panel($('sheet').hidden)}[e.key.toLowerCase()]||(()=>{}))()});
 
 // ---- Suche ----
 let st,seq=0;const go=(ll,z)=>{finder(false);$('q').blur();map.setView(ll,z)};
@@ -1455,7 +1477,7 @@ $('q').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('hits').hidden=true;tool?choose(null):close()}});
 addEventListener('storage',e=>{if(e.key==='sp.proj'||e.key==='sp.track'||e.key==='sp.track2'){proj=cleanProj(load('sp.proj',{}));track=cleanTrack(load('sp.track',[]));alt.track=cleanTrack(load('sp.track2',[]));prep();close();redraw()}});
 prep();layout();setMode(['soll','ist','abw'].includes(set.mode)?set.mode:'soll');drawTrack();
-if(!total&&!live().length)project();else if(docked())list(true);field();record();
+if(!total&&!live().length)project();else if(docked()&&set.panel)list(true);sizing();field();record();
 if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
