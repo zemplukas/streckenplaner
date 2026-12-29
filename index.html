@@ -810,7 +810,7 @@ a.b{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;tex
 .plan .leaflet-bottom{bottom:0}
 .plan #bar{top:0;right:auto;width:84px;padding:0}
 .plan #tools{flex-direction:column}.plan #t-mark::before,.plan #t-list::before{content:'';position:absolute;left:12px;right:12px;top:0;height:1px;background:#14141466}.plan #tools button{position:relative}.plan #tools button{flex:none;height:72px}
-.plan #pick{position:absolute;left:94px;top:172px;width:350px;border:0;border-radius:10px;box-shadow:0 2px 10px #0005}
+.plan #pick{position:absolute;left:94px;top:118px;width:440px;border:0;border-radius:10px;box-shadow:0 2px 10px #0005}
 .plan .signs{max-height:calc(100vh - 570px);min-height:170px}
 .plan #top{left:94px;right:auto;width:380px}.plan #side{right:calc(var(--rw) + 14px)}
 .plan #mode,.plan #ui{display:inline-flex;vertical-align:top}.plan #mode{margin-left:8px}
@@ -821,7 +821,7 @@ a.b{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;tex
 #prof svg{width:100%;height:100%;display:block;cursor:crosshair}#prof text{fill:var(--ink);font-size:13px}
 }
 .feld #sheet:not([hidden])~#toast{top:auto;bottom:calc(var(--bar) + 12px + env(safe-area-inset-bottom));max-width:calc(100% - 20px)}#l-act{margin-top:4px;position:sticky;top:60px;background:var(--bg);padding:6px 0;z-index:1}.b:disabled{opacity:.5;cursor:default}#list input.del{accent-color:#b3171c}
-#t-stages,#t-team{font-size:12px!important;line-height:1.1}#tools #t-team{display:none}@media(min-width:900px){.plan #tools #t-team{display:grid}}.plan #t-mark{font-size:12px}@media(max-width:380px){.plan #t-mark{font-size:11px}}
+#t-stages,#t-team{font-size:13px!important;line-height:1.1}@media(max-width:379px){#t-stages{font-size:12px!important}}#tools #t-team{display:none}@media(min-width:900px){.plan #tools #t-team{display:grid}}
 .signs button{position:relative}.signs button i{position:absolute;right:0;top:0;min-width:18px;height:18px;border-radius:9px;background:#141414;color:#ffd500;font:700 12px/18px sans-serif;text-align:center}.signs.chips{max-height:none;display:flex;flex-wrap:wrap;align-items:center}.chips span svg{display:block}.chips .b{height:44px;padding:0 14px;margin-left:6px}#toast button{flex:none}@media(max-width:899px){.plan #mode{margin-left:0}.plan .placing #toast{bottom:auto;top:calc(172px + env(safe-area-inset-top))}}
 #credit{margin:4px 0 0;padding:16px;background:var(--sign);color:#141414;border-radius:8px}#credit b{display:block;font-size:20px;line-height:1.25;margin-top:2px}#ver{display:block;margin-top:12px;padding:0;color:var(--mute);font-size:14px;cursor:default;user-select:none;touch-action:manipulation}
 .rec{list-style:none;margin:2px 0 0;padding:0}.rec li{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}.rec li>button:first-child{flex:1;text-align:left;padding:8px 2px;min-height:56px}.rec span span{display:block;overflow-wrap:anywhere;font-weight:600}.rec span span+span{font-weight:400;color:var(--mute);font-size:14px}.rec .x{width:44px;padding:0}
@@ -870,6 +870,18 @@ a.b{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;tex
 .plan #tab{position:absolute;top:50%;right:5px;translate:0 -50%;width:24px;min-height:64px;padding:0;display:grid;place-items:center;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;box-shadow:-2px 1px 5px #0003}.plan #tab svg{width:18px;height:18px}
 .plan.np #grip{cursor:default;right:-5px}.plan.np #grip::after{display:none}.plan.np #tab{background:#141414;color:#ffd500}.plan.np #tab svg{transform:rotate(180deg)}}
 #sheet header .x{width:46px;padding:0;font-size:24px;line-height:1;flex:none}
+.ab2{display:none}@media(max-width:384px){.ab1{display:none}.ab2{display:inline}}.feld #mode{display:none!important}
+.signs.sgs{display:flex!important;flex-wrap:wrap;gap:4px 14px;max-height:none!important;min-height:0!important;overflow:visible!important;padding:0!important}.sg[hidden]{display:none}.signs.sgs .sg h3{display:block!important;margin:0;font-size:13px;line-height:18px;color:var(--mute)}.sgr{display:flex;flex-wrap:wrap}.signs.sgs button{width:44px;height:44px;flex:none}.signs.sgs button svg{width:36px;height:36px}
+.mob #pick .sg h3{display:none!important}.mob #pick .signs.sgs button{width:46px;height:46px}.mob.feld #pick .signs.sgs button{width:60px;height:60px}.mob.feld #pick .signs.sgs button svg{width:48px;height:48px}
+.tabs{display:flex;gap:2px;margin-bottom:4px}.tabs button{flex:1 1 auto;min-height:44px;padding:0 4px;font-size:14px;font-weight:600;border-radius:0;border-bottom:3px solid transparent}.tabs button[aria-pressed=true]{border-bottom-color:currentColor}
+.auto{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.mob .auto span{display:none}.auto span{font-size:14px;color:var(--mute)}.auto .b{padding:0 11px;font-size:15px}.plan #pick #here{padding:0 12px;font-size:15px}.mob #mode button{padding:0 4px}.mob .auto{gap:6px}.mob .auto .b{padding:0 8px;font-size:14px}#sheet .rseg{margin-top:8px}
+.em .shp{display:block;width:28px;height:28px;margin:auto}.em .shp svg{width:28px;height:28px;display:block}
+.b.big{display:block;width:100%;min-height:58px;font-size:19px;margin-top:10px}.b.ok{background:#1f7a3a;color:#fff}
+.info{margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:8px;overflow-wrap:anywhere;white-space:pre-line}.info b,.info span{display:block}
+#f-det{margin-top:14px;border-top:1px solid var(--line)}#f-det>summary{min-height:48px;line-height:48px;font-weight:700;cursor:pointer}
+#f-det details>summary{min-height:44px!important;line-height:44px}
+.optb{display:block;width:100%;text-align:left;padding:12px 14px;margin-top:8px;min-height:60px;background:var(--soft);border-radius:8px}.optb b,.optb span{display:block}.optb span{color:var(--mute);font-size:14px;font-weight:400;margin-top:2px}
+.jr{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);padding:4px 0}.jr .jc{flex:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}.jr .jc input{width:26px;height:26px;margin:0}.jr .jm{flex:none;min-height:44px;padding:0 6px 0 0;font-weight:600;white-space:nowrap}.js{flex:1;display:flex;flex-wrap:wrap}.js button{width:44px;height:44px;padding:4px}.js button svg{width:34px;height:34px;display:block}.js button[aria-pressed=false]{opacity:.3}.jr.off .js,.jr.off .jm{opacity:.45}.jr .x{width:40px;padding:0;font-size:22px;flex:none;background:none}.jr.hit{background:#ffd50033}
 .drag,.drag *{user-select:none!important;cursor:col-resize!important}
 </style>
 </head>
@@ -877,7 +889,7 @@ a.b{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;tex
 <div id="map"></div><div id="frame" aria-hidden="true"></div>
 <div id="top"><input id="q" class="card" type="search" placeholder="Ort, Adresse oder Koordinaten" aria-label="Ort, Adresse oder Koordinaten suchen" autocomplete="off"><div id="hits" class="card" hidden></div>
 <div id="ui" class="card" role="group" aria-label="Ansicht"><button id="ui-plan"><svg class="k" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></svg>Planung</button><button id="ui-feld"><svg class="k" viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 3-4 6 10z"/></svg>Gelände</button></div>
-<div id="mode" class="card" role="group" aria-label="Variante"><button id="m-soll">Soll</button><button id="m-ist">Ist</button><button id="m-abw" aria-label="Abweichung">Abw<span class="lg">eichung</span><span class="sm">.</span></button></div>
+<div id="mode" class="card" role="group" aria-label="Variante"><button id="m-soll">Soll</button><button id="m-abw" aria-label="Abweichung">Abw<span class="ab1">eichung</span><span class="ab2">.</span></button></div>
 <button id="dayc" class="card" hidden></button>
 <button id="gps" class="card" hidden></button></div>
 <div id="next" class="card"></div><div id="prof"></div>
@@ -908,17 +920,17 @@ const SIGNS=[['Einfach',[['x','X'],['r1','Pfeil rechts'],['l1','Pfeil links'],['
 ['Doppelt',[['r2','Doppelpfeil rechts'],['l2','Doppelpfeil links'],['u2','Doppelpfeil rauf'],['d2','Doppelpfeil runter']]],
 ['Dreifach',[['r3','Dreifachpfeil rechts'],['l3','Dreifachpfeil links'],['u3','Dreifachpfeil rauf'],['d3','Dreifachpfeil runter']]],
 ['Sonder',[['gefahr','Achtung Gefahr'],['auto','Auto'],['bahn','Bahnübergang'],['wasser','Wasserquerung'],['rutsch','Rutschig'],['absturz','Absturzgefahr'],['schieben','Schiebepassage'],['eng','Verengung'],['food','Foodzone']]],
-['Distanzen',[['start','Start'],['ziel','Ziel'],['k10','10 km'],['k5','5 km'],['k3','3 km'],['k2','2 km'],['k1','1 km'],['top','Höchster Punkt']]]];
+['Distanzen',[['start','Start'],['ziel','Ziel'],['k10','noch 10 km'],['k5','noch 5 km'],['k3','noch 3 km'],['k2','noch 2 km'],['k1','noch 1 km'],['top','Höchster Punkt']]]];
 const MATERIAL=[{id:'pflock',name:'Pflöcke',unit:'Stk.',perSign:1},{id:'binder',name:'Kabelbinder',unit:'Stk.',perSign:2},{id:'band',name:'Trassierband',unit:'Rollen',perSign:0}]; // perSign 0 = Menge von Hand
 const EMOJIS=['📍','⭐','❤️','👍','❓','⚠️','🚧','⛔','🅿️','🚲','🥾','🚉','🏔️','⛺','🏠','🍽️','☕','💧','🚻','📷'];
 const COLORS={Rot:'#d8232a',Orange:'#f07d00',Gelb:'#ffd500','Grün':'#2e9e45',Blau:'#1769c2',Violett:'#8a3fa8',Schwarz:'#222222',Weiss:'#ffffff'};
 const BASES=[['ch.swisstopo.pixelkarte-grau','Landeskarte grau'],['ch.swisstopo.pixelkarte-farbe','Landeskarte farbig'],['ch.swisstopo.swissimage','Luftbild']];
 const OVERS=[['ch.swisstopo.swisstlm3d-wanderwege','Wanderwege'],['ch.astra.veloland','Veloland Schweiz'],['ch.bav.haltestellen-oev','öV-Haltestellen']];
-const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'',version:'1.27',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
+const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'',version:'1.29',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
 const POS_TOL=10; // Meter, ab denen eine Position als verschoben gilt
 // =====================================================================
 const NORES=new Set(SIGNS.find(g=>g[0]==='Distanzen')[1].map(x=>x[0])); // Start, Ziel, Distanzen und höchster Punkt ohne Reserve
-const TYPES={sign:'Schild',flag:'Flag',note:'Notiz',info:'Hinweis',emoji:'Emoji'};
+const TYPES={sign:'Schild',flag:'Notiz',note:'Notiz',info:'Notiz',emoji:'Notiz'};
 const START={sign:'#ffffff',flag:'#d8232a',note:'#ffd500',info:'#f07d00',emoji:'#222222'};
 const SN=Object.fromEntries(SIGNS.flatMap(g=>g[1])),COL=Object.values(COLORS);
 const $=id=>document.getElementById(id);
@@ -950,7 +962,7 @@ const cleanProj=p=>({app:'streckenplaner',id:str(p.id||nid(),60),name:str(p.name
  reserve:p.reserve!==false,resPct:Math.max(0,num(p.resPct,10)),jx:(p.jx||[]).filter(j=>j&&okLL(j.lat,j.lng)).map(j=>({r:j.r===1?1:0,lat:+j.lat,lng:+j.lng,s:j.s===2?2:1,u:j.u?1:0})),items:(p.items||[]).map(clean).filter(Boolean).map(o=>{if(!(p.v>=3)&&o.type==='sign'&&(o.sign==='start'||o.sign==='ziel')){o.stage='';o.tm=o.sign==='start'?0:1e12}return o})});
 const cleanTrack=t=>(Array.isArray(t)?t:[]).filter(p=>Array.isArray(p)&&okLL(p[0],p[1])).map(p=>[+p[0],+p[1],p[2]==null?null:num(p[2],null)]);
 let proj=cleanProj(load('sp.proj',null)||{items:load('kn.items',[])}),track=cleanTrack(load('sp.track',[]));
-const set={base:BASES[0][0],overs:[],names:true,kms:true,zoom:false,hint:true,mini:false,view:[46.82,8.2,8],color:{...START},emoji:EMOJIS[0],sign:'r1',kind:'flag',many:false,signs:[],mode:innerWidth>=900?'soll':'ist',ui:innerWidth>=900?'plan':'feld',radius:50,speak:true,onlyOpen:true,tol:20,day:'all',panel:true,rw:430,...load('sp.set',{})};if(!set.grey){set.grey=true;set.base=BASES[0][0]}
+const set={base:BASES[0][0],overs:[],names:true,kms:true,zoom:false,hint:true,mini:false,view:[46.82,8.2,8],color:{...START},emoji:EMOJIS[0],sign:'r1',kind:'flag',many:false,signs:[],mode:innerWidth>=900?'soll':'ist',ui:innerWidth>=900?'plan':'feld',radius:50,speak:true,onlyOpen:true,tol:20,day:'all',panel:true,rw:430,...load('sp.set',{})};if(set.kind==='info')set.kind='flag';if(!set.grey){set.grey=true;set.base=BASES[0][0]}
 const me=load('sp.me',null)||{id:crypto.randomUUID?.()||nid(),name:''};store('sp.me',me);
 // Fach 1 ist die aktive Strecke (proj.act), Fach 2 die andere. on(r,f) rechnet kurz mit Strecke r.
 const alt={track:cleanTrack(load('sp.track2',[])),cum:[0],total:0};
@@ -1023,7 +1035,9 @@ const drawKm=()=>{
  for(let m=0;m<=total;m+=1000){const p=at(m),q=at(Math.min(total,m+30)),a=Math.atan2((q[1]-p[1])*Math.cos(p[0]*Math.PI/180),q[0]-p[0])*180/Math.PI;
   const d=el('div',{textContent:m/1000}),r=el('span');r.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1 13 15 8 11.500 3 15z" fill="#141414" stroke="#fff"/></svg>';r.style.transform=`rotate(${a}deg)`;L.marker(p,{interactive:false,keyboard:false,zIndexOffset:-1000,icon:L.divIcon({className:'km',html:el('div',{style:'all:unset'},d,r),iconSize:[28,19]})}).addTo(kmLayer)}
  showKm()};
-const fitTrack=()=>rlen()&&map.fitBounds([...track,...alt.track].map(p=>[p[0],p[1]]),{padding:[40,60]});
+// Suche, Umschalter und Kartenknöpfe verdecken den Rand: beim Einpassen Platz lassen
+const PAD=()=>({paddingTopLeft:[36,docked()?124:84],paddingBottomRight:[92,docked()?36:set.ui==='feld'?150:44]});
+const fitTrack=()=>rlen()&&map.fitBounds([...track,...alt.track].map(p=>[p[0],p[1]]),PAD());
 
 // Näherungsformeln swisstopo, WGS84 <-> LV95 (Genauigkeit rund 1 m)
 const lv95=(lat,lng)=>{const p=(lat*3600-169028.66)/1e4,l=(lng*3600-26782.5)/1e4;
@@ -1067,6 +1081,9 @@ const istQ=o=>o.done?o.iqty??o.qty:0;
 const status=o=>{if(!o.planned)return['#1769c2','+','zusätzlich gesetzt'];if(!o.done)return['#d8232a','–','offen'];const r=[],m=moved(o);if(o.type==='sign'&&istQ(o)!==o.qty)r.push(`${istQ(o)} statt ${o.qty} Stück`);if(m>POS_TOL)r.push(`um ${mf(m)} verschoben`);return r.length?['#f07d00','!',r.join(', ')]:['#2e9e45','✓','wie geplant']};
 const posOf=o=>set.mode!=='soll'&&o.ilat!=null?[o.ilat,o.ilng]:[o.lat,o.lng];
 
+// Gelände heisst Ist, Planung heisst Soll. In der Abweichung lässt sich die Lage eines gesetzten Schilds korrigieren
+const isF=()=>set.ui==='feld',toIst=o=>set.mode==='ist'||set.mode==='abw'&&o.done;
+
 // ---- Einträge auf der Karte ----
 let tool=null,openId=null,overview=false;const wide=matchMedia('(min-width:900px)'),docked=()=>set.ui==='plan'&&wide.matches;const marks=new Map();
 const shown1=o=>!o.del&&shows(o)&&(set.mode!=='soll'||o.planned||openId===o.id);
@@ -1078,41 +1095,43 @@ const mark1=o=>{marks.get(o.id)?.remove();marks.delete(o.id);if(o.del||(!shows(o
  const flag=o.type==='flag',m=L.marker(posOf(o),{title:name(o),alt:name(o),icon:L.divIcon({className:'mk'+(set.mode==='ist'&&!o.done?' dim':''),html:h,iconSize:[38,38],iconAnchor:flag?[8,36]:[19-dx,19-dy]})}).addTo(map);
  if(set.names&&o.title)m.bindTooltip(el('span',{textContent:o.title}),{permanent:true,direction:'bottom',className:'nm',offset:flag?[11,4]:[dx,dy+20]});
  m.on('click',()=>{if(!cut(tool))edit(o.id)});
- m.on('dragend',()=>{const p=m.getLatLng(),all=mates(o);for(const x of all){if(set.mode==='soll'){x.lat=p.lat;x.lng=p.lng}else{x.ilat=p.lat;x.ilng=p.lng}touch(x)}if(all.length>1)drawMark(o);drawDev();if(openId===o.id)edit(o.id)});
+ m.on('dragend',()=>{const p=m.getLatLng(),all=mates(o);for(const x of all){if(!toIst(x)){x.lat=p.lat;x.lng=p.lng}else{x.ilat=p.lat;x.ilng=p.lng}touch(x)}if(all.length>1)drawMark(o);drawDev();if(openId===o.id)edit(o.id)});
  marks.set(o.id,m);if(openId===o.id||docked())m.dragging.enable()};
 const drawDev=()=>{devLayer.clearLayers();if(set.mode==='abw')live().forEach(o=>{if(moved(o)>POS_TOL)L.polyline([[o.lat,o.lng],[o.ilat,o.ilng]],{color:'#f07d00',weight:4,dashArray:'6 6',interactive:false}).addTo(devLayer)})};
 const drawAll=()=>{marks.forEach(m=>m.remove());marks.clear();proj.items.forEach(mark1);drawDev()};
 const redraw=()=>{drawTrack();drawAll();drawGhost();profile();if(overview)list(true);field()};
-const setMode=m=>{set.mode=m;document.documentElement.dataset.mode=m;saveSet();for(const k of['soll','ist','abw'])$('m-'+k).setAttribute('aria-pressed',String(k===m));drawAll()};
-for(const k of['soll','ist','abw'])$('m-'+k).onclick=()=>{close();setMode(k);if(k==='abw')deviation()};
+const setMode=m=>{set.mode=m;document.documentElement.dataset.mode=m;saveSet();for(const k of['soll','abw'])$('m-'+k).setAttribute('aria-pressed',String(k===m));drawAll()};
+for(const k of['soll','abw'])$('m-'+k).onclick=()=>{close();setMode(k);if(k==='abw')deviation()};
 
 // ---- Werkzeugleiste ----
-const ICON={sign:'<path d="M12 22V14M4 4h13l4 5-4 5H4z"/>',mark:'<path d="M5 22V3h14l-4 5 4 5H5"/>',stages:'<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h8a4 4 0 0 0 0-7H9a4 4 0 0 1 0-7h8"/>',list:'<path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',mat:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',more:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
-const BAR={more:['Strecke',()=>project()],stages:['Teil-<br>abschnitte',()=>stages()],team:['Teams/<br>Personen',()=>{tidy();team()}],mark:['Markierung',()=>choose(tool&&tool!=='sign'&&!cut(tool)?null:set.kind)],sign:['Schild',()=>choose(tool==='sign'?null:'sign')],list:['Liste',()=>list()],mat:['Material',()=>material()]};
+const ICON={sign:'<path d="M12 22V14M4 4h13l4 5-4 5H4z"/>',mark:'<path d="M4 4h16v11l-5 5H4zM20 15h-5v5M8 9h8M8 13h4"/>',stages:'<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h8a4 4 0 0 0 0-7H9a4 4 0 0 1 0-7h8"/>',list:'<path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',mat:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',more:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
+const BAR={more:['Strecke',()=>project()],stages:['Teil-<br>abschnitte',()=>stages()],team:['Teams/<br>Personen',()=>{tidy();team()}],mark:['Notiz',()=>choose(tool&&tool!=='sign'&&!cut(tool)?null:set.kind)],sign:['Schild',()=>choose(tool==='sign'?null:'sign')],list:['Liste',()=>list()],mat:['Material',()=>material()]};
 for(const[k,[t,f]]of Object.entries(BAR)){const b=el('button',{id:'t-'+k,type:'button'});b.innerHTML=`<svg class="i">${ICON[k]}</svg>${t}`;b.onclick=f;$('tools').append(b)}
 const press=(d,b)=>{for(const x of d.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b))};
 const swatches=(cur,cb)=>{const d=el('div',{className:'sw',role:'group','aria-label':'Farbe'});for(const[n,c]of Object.entries(COLORS)){const b=el('button',{type:'button',title:n,'aria-label':n,'aria-pressed':String(c===cur)});b.style.setProperty('--c',c);b.onclick=()=>{press(d,b);cb(c)};d.append(b)}return d};
-const emojis=(cur,cb)=>{const d=el('div',{className:'em',role:'group','aria-label':'Emoji'});for(const e of EMOJIS){const b=el('button',{type:'button',textContent:e,'aria-pressed':String(e===cur)});b.onclick=()=>{press(d,b);cb(e)};d.append(b)}return d};
 const signsMany=(cur,cb)=>{let l=cur.filter(k=>Object.hasOwn(SN,k));const d=signs('',()=>{});const upd=()=>{for(const b of d.querySelectorAll('button')){const i=l.indexOf(b.k);b.setAttribute('aria-pressed',String(i>=0));b.querySelector('i')?.remove();if(i>=0)b.append(el('i',{textContent:i+1}))}};
  for(const b of d.querySelectorAll('button'))b.onclick=()=>{l=l.includes(b.k)?l.filter(x=>x!==b.k):[...l,b.k];upd();cb(l)};upd();return d};
-const signs=(cur,cb)=>{const d=el('div',{className:'signs',role:'group','aria-label':'Schild'});for(const[g,l]of SIGNS){d.append(el('h3',{textContent:g}));for(const[k,n]of l){const b=el('button',{type:'button',title:n,'aria-label':n,'aria-pressed':String(k===cur)},svg(signSvg(k)));b.k=k;b.onclick=()=>{press(d,b);cb(k)};d.append(b)}}d.style.setProperty('--n',Math.ceil(Object.keys(SN).length/2));return d};
+const signs=(cur,cb)=>{const d=el('div',{className:'signs sgs',role:'group','aria-label':'Schild'});for(const[g,l]of SIGNS){const w=el('div',{className:'sg'},el('h3',{textContent:g})),q=el('div',{className:'sgr'});for(const[k,n]of l){const b=el('button',{type:'button',title:n,'aria-label':n,'aria-pressed':String(k===cur)},svg(signSvg(k)));b.k=k;b.onclick=()=>{press(d,b);cb(k)};q.append(b)}w.append(q);d.append(w)}return d};
+let signTab=0;const tabbed=(d,cur)=>{if(docked())return d;const g=[...d.children],i=SIGNS.findIndex(x=>x[1].some(y=>y[0]===cur));if(i>=0)signTab=i;const t=el('div',{className:'tabs',role:'group','aria-label':'Schildgruppe'}),show=n=>{signTab=n;g.forEach((x,k)=>x.hidden=k!==n);press(t,t.children[n])};SIGNS.forEach(([n],k)=>t.append(btn(n,()=>show(k),'')));show(signTab);return el('div',{},t,d)};
+// Notizen: Flag, Notiz oder Emoji sind nur noch verschiedene Symbole
+const SHAPES={flag:'Flag',note:'Notiz'}; // frühere Hinweise (info) bleiben sichtbar, sind aber nicht mehr wählbar
+const symbols=(type,emoji,cb)=>{const d=el('div',{className:'em',role:'group','aria-label':'Symbol'}),add=(on,n,kid,f)=>{const b=el('button',{type:'button',title:n,'aria-label':n,'aria-pressed':String(on)},kid);b.onclick=()=>{press(d,b);f()};d.append(b)};
+ for(const[k,n]of Object.entries(SHAPES))add(type===k,n,el('span',{className:'shp'},symbol({type:k,color:START[k]})),()=>cb(k));for(const e of EMOJIS)add(type==='emoji'&&e===emoji,e,e,()=>cb('emoji',e));return d};
 const check=(id,text,on,f)=>el('label',{className:'opt'},el('input',{type:'checkbox',id,checked:on,onchange:e=>f(e.target.checked)}),text);
 let moveId=null;const cut=k=>k==='split'||k==='move';
 const tidy=()=>{if(!docked()||cut(tool))choose(null)};
 const choose=k=>{if(k)close();tool=k;document.body.classList.toggle('placing',!!k);$('t-sign').setAttribute('aria-pressed',String(k==='sign'));$('t-mark').setAttribute('aria-pressed',String(!!k&&k!=='sign'&&!cut(k)));
- const p=$('pick');p.hidden=!k;if(!k)return;const x=btn('×',()=>choose(null),'b x');x.setAttribute('aria-label',`${k==='sign'?'Schild':'Markierung'} schliessen`);
+ const p=$('pick');p.hidden=!k;if(!k)return;const x=btn('×',()=>choose(null),'b x');x.setAttribute('aria-label',`${k==='sign'?'Schild':'Notiz'} schliessen`);
  if(cut(k)){const mv=k==='move'&&proj.stages.find(q=>q.id===moveId);if(docked())stages(mv?mv.id:null,true);p.replaceChildren(el('p',{},mv?`Neues Ende von «${mv.name}» auf der Strecke antippen`:'Trennstellen auf der Strecke antippen',btn(mv?'Abbrechen':'Fertig',()=>{choose(null);stages()},mv?'b':'b p')));return}
- const kinds=k==='sign'?null:el('div',{className:'row',style:'margin:0 auto 6px'},...['flag','note','info','emoji'].map(t=>btn(TYPES[t],()=>{set.kind=t;saveSet();choose(t)},'b'+(t===k?' p':''))));
- const here=btn(docked()?'An meinem Standort setzen':'Am Standort setzen',async()=>{const g=await gps();if(g)place(g.lat,g.lng)});here.id='here';
- const many=k==='sign'&&set.many,hd=el('span'),head=()=>hd.textContent=many&&!set.signs.length?'Schilder auswählen':`${many&&set.signs.length>1?set.signs.length+' Schilder':TYPES[k]}${set.mode==='soll'?'':' (Ist, zusätzlich)'}: Karte antippen`;head();
- p.replaceChildren(el('p',{},hd,rseg(()=>choose(k)),x),...(kinds?[kinds]:[]),
-  many?signsMany(set.signs,l=>{set.signs=l;saveSet();head()}):k==='sign'?signs(set.sign,s=>{set.sign=s;saveSet()}):k==='emoji'?emojis(set.emoji,e=>{set.emoji=e;saveSet()}):swatches(set.color[k],c=>{set.color[k]=c;saveSet()}),
-  el('div',{className:'po',style:'display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:6px'},here,k==='sign'&&check('p-many',docked()?'Mehrere Schilder pro Punkt':'Mehrere pro Punkt',set.many,v=>{set.many=v;if(v)set.signs=[];saveSet();choose(k)})))};
+ const here=btn('Am Standort setzen',async()=>{const g=await gps();if(g)place(g.lat,g.lng)});here.id='here';
+ const many=k==='sign'&&set.many,hd=el('span'),head=()=>hd.textContent=many&&!set.signs.length?'Schilder auswählen':`${many&&set.signs.length>1?set.signs.length+' Schilder':TYPES[k]}${isF()?' (zusätzlich)':''}: Karte antippen`;head();
+ p.replaceChildren(el('p',{},hd,rseg(()=>choose(k)),x),...(k==='sign'?[tabbed(many?signsMany(set.signs,l=>{set.signs=l;saveSet();head()}):signs(set.sign,s=>{set.sign=s;saveSet()}),many?set.signs[0]:set.sign)]:[symbols(k,set.emoji,(t,e)=>{set.kind=t;if(e)set.emoji=e;set.color[t]=set.color[k];saveSet();choose(t)}),swatches(set.color[k],c=>{set.color[k]=c;saveSet()})]),
+  el('div',{className:'po',style:'display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:6px'},here,k==='sign'&&check('p-many','Mehrere pro Punkt',set.many,v=>{set.many=v;if(v)set.signs=[];saveSet();choose(k)})),...(k==='sign'&&total&&!isF()?[el('div',{className:'auto'},btn(jList().length?`Kreuzungen ansehen (${jList().length})`:'Kreuzungen vorschlagen',()=>{choose(null);junctions()}),btn('Km-Schilder setzen',autoDist))]:[]))};
 const activate=k=>{if(k===proj.act)return;swap();save();saveTrack();redraw();if(docked()&&!$('sheet').hidden&&$('e-name-0'))stages(null,true)};
 const rseg=f=>{if(!two())return null;const d=el('span',{className:'rseg',role:'group','aria-label':'Strecke wählen'});for(const k of[0,1]){const b=el('button',{type:'button',textContent:'Strecke '+(k+1),title:proj.rn[k],'aria-pressed':String(k===proj.act),onclick:()=>{activate(k);f()}});b.style.setProperty('--c',on(k,()=>proj.stages[0].color));d.append(b)}return d};
 const make=(p,done)=>{const o=clean({planned:true,r:proj.act,color:set.color[p.type],emoji:set.emoji,...p,up:Date.now()});if(done){o.planned=false;tick(o,true)}proj.items.push(o);return o};
 const tick=(o,on)=>{o.done=on;if(on){o.doneAt=Date.now();o.doneBy=me.name;if(o.iqty==null)o.iqty=o.qty}else{o.doneAt=0;o.doneBy='';o.iqty=null;o.ilat=o.ilng=null}o.up=Date.now()};
-const place=(lat,lng)=>{const many=tool==='sign'&&set.many,l=many?set.signs.filter(k=>Object.hasOwn(SN,k)):[set.sign];if(!l.length)return toast('Bitte zuerst ein oder mehrere Schilder auswählen.');const grp=l.length>1?nid():'',os=l.map(k=>make({type:tool,sign:k,lat,lng,grp},set.mode!=='soll')),o=os[0];save();
+const place=(lat,lng)=>{const many=tool==='sign'&&set.many,l=many?set.signs.filter(k=>Object.hasOwn(SN,k)):[set.sign];if(!l.length)return toast('Bitte zuerst ein oder mehrere Schilder auswählen.');const grp=l.length>1?nid():'',os=l.map(k=>make({type:tool,sign:k,lat,lng,grp},isF())),o=os[0];save();
  const undo=()=>{if(os.some(x=>x.id===openId))close();os.forEach(x=>{x.del=true;touch(x)});redraw()},msg=os.length>1?`Schilder gesetzt: ${os.length}`:`${name(o)} gesetzt`;
  if(docked()&&!$('sheet').hidden){edit(o.id);toast(msg,'Rückgängig',undo)}else{drawMark(o);profile();toast(msg,'Bearbeiten',()=>edit(o.id),'Rückgängig',undo)}};
 map.on('click',e=>{const{lat,lng}=e.latlng;if(!tool||(!docked()&&!$('sheet').hidden)){$('hits').hidden=true;close();return}
@@ -1143,32 +1162,36 @@ const geoUrl=(lat,lng)=>{const[E,N]=lv95(lat,lng);return`https://map.geo.admin.c
 const itemText=o=>{const[a,b]=posOf(o),[E,N]=lv95(a,b),s=stageOf(o),n=nearOf(o);return[`${kind(o)}${o.title?': '+o.title:''}${o.type==='sign'&&o.qty>1?` (${o.qty} Stück)`:''}`,o.text,mates(o).length>1&&'Am gleichen Punkt: '+mates(o).filter(x=>x!==o).map(name).join(', '),`Projekt: ${proj.name}${s?`, ${rp(o.r)}${s.name}, km ${(n.m/1000).toFixed(2)}`:''}`,`LV95: ${fmt(E)} / ${fmt(N)}`,`WGS84: ${a.toFixed(6)}, ${b.toFixed(6)}`,geoUrl(a,b),`https://www.google.com/maps?q=${a.toFixed(6)},${b.toFixed(6)}`].filter(Boolean).join('\n')};
 
 // ---- Seitenblatt ----
-const sheet=(title,...kids)=>{const s=$('sheet');s.replaceChildren(el('header',{},el('h2',{id:'sh',textContent:title}),btn('Schliessen',close)),...kids.filter(Boolean));s.hidden=false;s.scrollTop=0;overview=false;sizing()};
+const sheet=(title,...kids)=>{const s=$('sheet');s.replaceChildren(el('header',{},el('h2',{id:'sh',textContent:title}),(()=>{const x=btn('×',close,'b x');x.setAttribute('aria-label','Schliessen');return x})()),...kids.filter(Boolean));s.hidden=false;s.scrollTop=0;overview=false;sizing()};
 function close(){rec?.stop();const o=openId;openId=null;if(o){marks.get(o)?.dragging?.disable();const i=proj.items.find(x=>x.id===o);if(i)drawMark(i)}$('sheet').hidden=true;overview=false;queueMicrotask(()=>{if($('sheet').hidden)docked()&&set.panel?list(true):field();sizing()});profile()}
-function together(o){const m=mates(o).filter(shown1),box=el('div');let l=[];
+function together(o){const m=mates(o).filter(shown1),box=el('div'),more=el('div');let l=[];
  if(m.length>1)box.append(el('div',{className:'f',style:'font-weight:600;margin:12px 0 4px',textContent:`Schilder an diesem Punkt: ${m.length}`}),el('div',{className:'signs chips'},...m.map(x=>{const b=el('button',{type:'button',title:kind(x),'aria-label':kind(x),'aria-pressed':String(x===o)},svg(signSvg(x.sign)));b.onclick=()=>x!==o&&edit(x.id);return b})),
   el('div',{className:'row',style:'margin-top:6px'},btn('Alle erledigt',()=>{m.forEach(x=>x.done||tick(x,true));save();drawMark(o);drawDev();edit(o.id)}),btn('Dieses Schild vom Punkt lösen',()=>{const g=o.grp,t=m.filter(x=>x!==o);o.grp='';touch(o);if(t.length===1)t[0].grp='',touch(t[0]);mark1(o);t.forEach(mark1);edit(o.id);toast('Gelöst. Das Schild lässt sich jetzt einzeln verschieben.')})));
- const add=btn('Hinzufügen',()=>{if(!l.length)return toast('Bitte zuerst Schilder auswählen.');if(!o.grp){o.grp=nid();touch(o)}const p=posOf(o),ist=set.mode!=='soll',n=l.map(k=>make({type:'sign',sign:k,lat:p[0],lng:p[1],grp:o.grp,tm:o.tm,stage:o.stage,r:o.r},ist));save();drawMark(o);profile();edit(o.id);toast(`Schilder hinzugefügt: ${n.length}`,'Rückgängig',()=>{n.forEach(x=>{x.del=true;touch(x)});redraw();if(openId===o.id)edit(o.id)})},'b p');
- box.append(el('details',{style:'margin-top:12px',id:'f-more'},el('summary',{textContent:'Weitere Schilder an diesem Punkt',style:'min-height:32px;cursor:pointer;font-weight:600'}),signsMany([],x=>l=x),el('div',{className:'row',style:'margin-top:6px'},add)));return box}
+ const add=btn('Hinzufügen',()=>{if(!l.length)return toast('Bitte zuerst Schilder auswählen.');if(!o.grp){o.grp=nid();touch(o)}const p=posOf(o),ist=isF(),n=l.map(k=>make({type:'sign',sign:k,lat:p[0],lng:p[1],grp:o.grp,tm:o.tm,stage:o.stage,r:o.r},ist));save();drawMark(o);profile();edit(o.id);toast(`Schilder hinzugefügt: ${n.length}`,'Rückgängig',()=>{n.forEach(x=>{x.del=true;touch(x)});redraw();if(openId===o.id)edit(o.id)})},'b p');
+ more.append(el('details',{style:'margin-top:12px',id:'f-more'},el('summary',{textContent:'Weitere Schilder an diesem Punkt',style:'min-height:32px;cursor:pointer;font-weight:600'}),signsMany([],x=>l=x),el('div',{className:'row',style:'margin-top:6px'},add)));return[box,more]}
 function edit(id){const o=proj.items.find(i=>i.id===id);if(!o)return;if(cut(tool))choose(null);close();openId=id;drawMark(o);
  const upd=()=>{touch(o);drawMark(o);drawDev()},n=nearOf(o),s=stageOf(o),[E,N]=lv95(...posOf(o));let to='';
  const ti=input('f-title',o.title,v=>{o.title=v;upd()},{maxLength:120}),tx=el('textarea',{id:'f-text',className:'t',value:o.text,oninput:e=>{o.text=e.target.value;touch(o)}});
  const plan=o.type==='sign'?[lab('Anzahl Soll','f-qty'),input('f-qty',o.planned?o.qty:0,v=>{const q=Math.round(num(v));o.planned=q>0;o.qty=Math.max(1,q);upd()},{type:'number',min:0,inputMode:'numeric'})]:[];
- const ist=o.type==='sign'?[lab('Anzahl Ist','f-iqty'),input('f-iqty',o.done?istQ(o):'',v=>{if(v==='')return;const q=Math.max(0,Math.round(num(v)));if(!o.done)tick(o,true);o.iqty=q;$('f-done').checked=true;upd()},{type:'number',min:0,inputMode:'numeric',placeholder:'offen'})]:[];
- sheet(kind(o),el('div',{style:'display:flex;justify-content:space-between;align-items:center;gap:10px'},check('f-done','Erledigt',o.done,v=>{tick(o,v);upd();edit(id)}),btn('Löschen',()=>remove([o]),'b d')),o.done&&el('p',{className:'meta',style:'margin:0',textContent:`${new Date(o.doneAt).toLocaleString('de-CH',{dateStyle:'short',timeStyle:'short'})}${o.doneBy?' durch '+o.doneBy:''}, ${status(o)[2]}`}),
-  lab('Titel','f-title'),voice(ti),lab('Text','f-text'),voice(tx),
-  o.type==='sign'&&el('div',{className:'two'},el('div',{},...plan),el('div',{},...ist)),
-  two()&&o.type==='sign'&&check('f-both','Gilt für beide Strecken und bleibt hängen',o.b,v=>{o.b=v;upd()}),
-  o.type==='sign'&&together(o),
-  o.type==='sign'&&el('details',{style:'margin-top:12px'},el('summary',{textContent:'Anderes Schild wählen',style:'min-height:32px;cursor:pointer;font-weight:600'}),signs(o.sign,k=>{o.sign=k;upd();$('sh').textContent=kind(o)})),
-  o.type==='emoji'&&emojis(o.emoji,e=>{o.emoji=e;upd()}),o.type!=='sign'&&el('div',{style:'margin-top:12px'},swatches(o.color,c=>{o.color=c;upd()})),
-  ...(two()?[lab('Strecke','f-route'),select('f-route',[0,1].map(k=>[String(k),`Strecke ${k+1}${proj.rn[k]?': '+proj.rn[k]:''}`]),String(o.r),v=>{o.r=+v;o.stage='';o.tm=null;touch(o);redraw();edit(id)})]:[]),
-  ...on(o.r,()=>total?[lab('Teilabschnitt','f-stage'),select('f-stage',[['',`Automatisch (${stageAt(n.m).name})`],...proj.stages.map(x=>[x.id,x.name])],o.stage,v=>{o.stage=v;touch(o)})]:[]),
-  check('f-alarm','Tonsignal bei Annäherung',o.alarm,v=>{o.alarm=v;touch(o)}),
-  el('p',{className:'meta'},`${n?`km ${(n.m/1000).toFixed(2)}, ${mf(n.d)} neben der Strecke. `:''}LV95 ${fmt(E)} / ${fmt(N)}, WGS84 ${posOf(o).map(x=>x.toFixed(6)).join(', ')}. Zum Verschieben das Symbol ziehen${set.mode==='soll'?'':' (ändert die Ist-Position)'}. `,el('a',{href:geoUrl(...posOf(o)),target:'_blank',rel:'noopener',textContent:'In map.geo.admin.ch öffnen'})),
-  el('div',{className:'row'},btn('Ist-Position von GPS',async()=>{const g=await gps();if(!g)return;o.ilat=g.lat;o.ilng=g.lng;if(!o.done)tick(o,true);upd();edit(id);toast(`Ist-Position übernommen (GPS ±${Math.round(g.acc)} m)`)})),
-  lab('Senden an','f-to'),select('f-to',contacts(),'',v=>to=v),
-  el('div',{className:'row'},btn('Fertig',close,'b p'),wa('WhatsApp senden',()=>to,()=>itemText(o))));
+ const ist=o.type==='sign'?[lab('Anzahl Ist','f-iqty'),input('f-iqty',o.done?istQ(o):'',v=>{if(v==='')return;const q=Math.max(0,Math.round(num(v)));if(!o.done)tick(o,true);o.iqty=q;const b=$('f-done');b.textContent='✓ Erledigt';b.className='b ok'+(isF()?' big':'');upd()},{type:'number',min:0,inputMode:'numeric',placeholder:'offen'})]:[];
+ const sg=o.type==='sign',[mt,more]=sg?together(o):[],open=set.det??docked(),full=[lab('Titel','f-title'),voice(ti),lab('Text','f-text'),voice(tx)];
+ const ok=btn(o.done?'✓ Erledigt':'Als erledigt markieren',()=>{tick(o,!o.done);upd();edit(id)},'b'+(isF()?' big':'')+(o.done?' ok':isF()?' p':''));ok.id='f-done';ok.setAttribute('aria-pressed',String(o.done));
+ const here=btn('Ist-Position von GPS',async()=>{const g=await gps();if(!g)return;o.ilat=g.lat;o.ilng=g.lng;if(!o.done)tick(o,true);upd();edit(id);toast(`Ist-Position übernommen (GPS ±${Math.round(g.acc)} m)`)});
+ sheet(kind(o),isF()&&ok,o.done&&el('p',{className:'meta',style:'margin:6px 0 0',textContent:`${new Date(o.doneAt).toLocaleString('de-CH',{dateStyle:'short',timeStyle:'short'})}${o.doneBy?' durch '+o.doneBy:''}, ${status(o)[2]}. Nochmals antippen öffnet den Eintrag wieder.`}),
+  sg&&!open&&(o.title||o.text)&&el('div',{className:'info'},o.title&&el('b',{textContent:o.title}),o.text&&el('span',{textContent:o.text})),
+  ...(sg?[mt]:full),
+  el('div',{className:'row'},isF()?here:ok,btn('Löschen',()=>remove([o]),'b d')),
+  el('details',{id:'f-det',open,ontoggle:e=>{if(e.target.id!=='f-det'||e.target.open===(set.det??docked()))return;set.det=e.target.open;saveSet()}},el('summary',{textContent:'Weitere Angaben'}),
+   ...(sg?full:[lab('Symbol','f-sym'),symbols(o.type,o.emoji,(t,e)=>{o.type=t;if(e)o.emoji=e;upd()}),el('div',{style:'margin-top:12px'},swatches(o.color,c=>{o.color=c;upd()}))]),
+   sg&&el('div',{className:'two'},el('div',{},...plan),el('div',{},...ist)),
+   two()&&sg&&check('f-both','Gilt für beide Strecken und bleibt hängen',o.b,v=>{o.b=v;upd()}),
+   more,sg&&el('details',{style:'margin-top:12px'},el('summary',{textContent:'Anderes Schild wählen',style:'min-height:32px;cursor:pointer;font-weight:600'}),signs(o.sign,k=>{o.sign=k;upd();$('sh').textContent=kind(o)})),
+   ...(two()?[lab('Strecke','f-route'),select('f-route',[0,1].map(k=>[String(k),`Strecke ${k+1}${proj.rn[k]?': '+proj.rn[k]:''}`]),String(o.r),v=>{o.r=+v;o.stage='';o.tm=null;touch(o);redraw();edit(id)})]:[]),
+   ...on(o.r,()=>total?[lab('Teilabschnitt','f-stage'),select('f-stage',[['',`Automatisch (${stageAt(n.m).name})`],...proj.stages.map(x=>[x.id,x.name])],o.stage,v=>{o.stage=v;touch(o)})]:[]),
+   check('f-alarm','Tonsignal bei Annäherung',o.alarm,v=>{o.alarm=v;touch(o)}),
+   el('p',{className:'meta'},`${n?`km ${(n.m/1000).toFixed(2)}, ${mf(n.d)} neben der Strecke. `:''}LV95 ${fmt(E)} / ${fmt(N)}, WGS84 ${posOf(o).map(x=>x.toFixed(6)).join(', ')}. Zum Verschieben das Symbol ziehen${toIst(o)?' (ändert die Ist-Position)':''}. `,el('a',{href:geoUrl(...posOf(o)),target:'_blank',rel:'noopener',textContent:'In map.geo.admin.ch öffnen'})),
+   !isF()&&el('div',{className:'row'},here),
+   lab('Senden an','f-to'),select('f-to',contacts(),'',v=>to=v),el('div',{className:'row'},wa('WhatsApp senden',()=>to,()=>itemText(o)))));
  if(innerWidth<760||set.ui==='feld'){const h=map.getSize().y,pt=map.latLngToContainerPoint(posOf(o));if(pt.y>h*.2||pt.y<h*.1)map.panBy([0,pt.y-h*.17])}}
 let tt;function toast(msg,act,cb,act2,cb2){const t=$('toast');clearTimeout(tt);t.replaceChildren(el('span',{textContent:msg}));for(const[a,f]of[[act,cb],[act2,cb2]])if(a)t.append(btn(a,()=>{t.hidden=true;f()},''));t.hidden=false;tt=setTimeout(()=>t.hidden=true,7000)}
 
@@ -1262,8 +1285,8 @@ const jList=()=>JX&&JX.t===track?JX.l.filter(q=>q.s.length&&!jState(q)):[];
 // Schilder, die schon stehen oder am gleichen Tag die andere Strecke sperren würden, fallen weg
 const jSigns=()=>{const mine=live().filter(o=>o.type==='sign'&&(o.sign==='x'||ARW.test(o.sign))&&(o.r===proj.act||o.b)),day=two()&&sameDay();let had=0;
  for(const q of JX.l){const l=signsOf(q,JX.foot);q.s=l.filter(s=>!mine.some(o=>(o.sign==='x')===(s.sign==='x')&&dist([o.lat,o.lng],[s.lat,s.lng])<15)&&!(day&&s.sign==='x'&&on(1-proj.act,()=>near(s.lat,s.lng).d<JT))).map(s=>({...s,on:true}));if(l.length&&!q.s.length)had++}JX.had=had;let n=0;JX.l.forEach(q=>q.n=q.s.length&&!jState(q)?++n:0)};
-const drawGhost=()=>{ghost.clearLayers();for(const q of jList()){const t=`Kreuzung ${q.n}`;q.mk=L.marker(q.p,{zIndexOffset:1500,title:t,alt:t,icon:L.divIcon({className:'gj',html:el('div',{textContent:q.n}),iconSize:[26,26],iconAnchor:[13,46]})}).on('click',()=>{if(!tool)junctions(q)}).addTo(ghost);
- for(const s of q.s)if(s.on)L.marker([s.lat,s.lng],{title:'Vorschlag: '+SN[s.sign],alt:'Vorschlag: '+SN[s.sign],opacity:.6,icon:L.divIcon({className:'gh',html:svg(signSvg(s.sign)),iconSize:[28,28]})}).on('click',()=>{if(!tool)junctions(q)}).addTo(ghost)}};
+const drawGhost=()=>{ghost.clearLayers();if(isF())return;for(const q of jList()){const t=`Kreuzung ${q.n}`;q.mk=L.marker(q.p,{zIndexOffset:1500,title:t,alt:t,icon:L.divIcon({className:'gj',html:el('div',{textContent:q.n}),iconSize:[26,26],iconAnchor:[13,46]})}).on('click',()=>{if(!tool)junctions(q)}).addTo(ghost);
+ if(!q.off)for(const s of q.s)if(s.on)L.marker([s.lat,s.lng],{title:'Vorschlag: '+SN[s.sign],alt:'Vorschlag: '+SN[s.sign],opacity:.6,icon:L.divIcon({className:'gh',html:svg(signSvg(s.sign)),iconSize:[28,28]})}).on('click',()=>{if(!tool)junctions(q)}).addTo(ghost)}};
 const jTake=(l,s)=>{const u=snap();let n=0;for(const q of l){if(s===1)for(const g of q.s)if(g.on){make({type:'sign',sign:g.sign,lat:g.lat,lng:g.lng,tm:g.tm},false);n++}proj.jx=proj.jx.filter(j=>!jAt(q)(j));proj.jx.push({r:proj.act,lat:q.p[0],lng:q.p[1],s,u:1})}save();redraw();junctions(null,true);toast(s===1?`Schilder gesetzt: ${n}`:'Vorschlag abgelehnt','Rückgängig',()=>{u();if(!$('sheet').hidden&&$('sh')?.textContent==='Kreuzungen')junctions(null,true)})};
 async function jSearch(id,foot){const t=track,s=proj.stages.findIndex(x=>x.id===id),a=s<0?0:from(s),z=s<0?total:proj.stages[s].end,l=tilesOf(a,z),st=$('j-st'),b=$('j-go');
  if(l.length>300)return toast('Diese Strecke ist zu lang für eine Suche. Bitte einen Teilabschnitt wählen.');
@@ -1278,36 +1301,37 @@ let jSplit=null,jOpen=false;map.on('moveend resize',()=>{if(jSplit&&$('j-vis'))j
 function junctions(focus,keep){const y=keep?$('sheet').scrollTop:0;if(!keep)tidy();close();if(!total)return stages();
  const ok=JX&&JX.t===track,l=jList(),all=l.flatMap(q=>q.s.filter(s=>s.on)),x=all.filter(s=>s.sign==='x').length;let id=ok?JX.id:'',foot=ok?JX.foot:true;drawGhost();
  const decl=proj.jx.filter(j=>j.r===proj.act&&j.s===2).length;
- const card=q=>{const X=q.s.filter(s=>s.sign==='x'),c=el('section',{className:'tc'});c.dataset.m=q.m;const hi=v=>q.mk?.getElement()?.classList.toggle('hi',v);c.onmouseenter=()=>hi(true);c.onmouseleave=()=>hi(false);c.addEventListener('focusin',()=>hi(true));c.addEventListener('focusout',()=>hi(false));c.append(el('h3',{},el('span',{className:'jn',textContent:q.n}),`km ${(q.m/1000).toFixed(2)}, ${q.br.length>1||!q.br.length?'Kreuzung':'Abzweigung'}`),
-   el('div',{className:'pc jt'},...q.s.map(s=>{const b=el('button',{type:'button',title:'Antippen zum Weglassen oder Mitnehmen','aria-pressed':String(s.on),onclick:()=>{s.on=!s.on;b.setAttribute('aria-pressed',String(s.on));take.disabled=!q.s.some(g=>g.on);drawGhost();sum()}},svg(signSvg(s.sign)),el('span',{textContent:s.sign==='x'?'X, '+wayName(s.c):SN[s.sign]}));return b})));
-  const take=btn('Übernehmen',()=>jTake([q],1),'b p');take.disabled=!q.s.some(g=>g.on);c.append(el('div',{className:'row'},take,btn('Ablehnen',()=>jTake([q],2)),btn('Auf Karte zeigen',()=>{if(!docked())close();else map.once('moveend',()=>setTimeout(()=>c.scrollIntoView({block:'center'}),0));map.setView(q.p,18)})));return c};
- const info=el('p',{style:'margin:12px 0 0'}),sum=()=>{const a=l.flatMap(q=>q.s.filter(s=>s.on)),n=a.filter(s=>s.sign==='x').length;info.textContent=`Kreuzungen: ${l.length}. Vorgeschlagen: ${a.length-n} Pfeile und ${n} X. Dafür nötig: ${proj.mats.filter(m=>m.perSign).map(m=>`${a.length*m.perSign} ${m.name}`).join(', ')}, ohne Reserve.`};if(l.length)sum();
- const cards=l.map(q=>[q,card(q)]),vis=el('div',{id:'j-vis'}),vh=el('h3',{id:'j-vh','aria-live':'polite'}),os=el('summary'),ob=el('div'),out=el('details',{id:'j-out',open:jOpen,ontoggle:()=>jOpen=out.open},os,ob),none=el('div',{},el('p',{style:'margin:8px 0 0',textContent:'In diesem Kartenausschnitt liegt keine Kreuzung mit offenem Vorschlag.'}),el('div',{className:'row'},btn('Alle auf Karte zeigen',()=>map.fitBounds(l.map(q=>q.p),{padding:[40,60],maxZoom:18}))));
- let seen=[];const vb=btn('',()=>jTake(seen,1),'b p'),ab=btn('Alle übernehmen',()=>jTake(l,1));
+ const card=q=>{const c=el('section',{className:'jr'}),hi=v=>q.mk?.getElement()?.classList.toggle('hi',v),t=`${q.br.length>1||!q.br.length?'Kreuzung':'Abzweigung'} ${q.n}`;c.dataset.m=q.m;c.onmouseenter=()=>hi(true);c.onmouseleave=()=>hi(false);c.addEventListener('focusin',()=>hi(true));c.addEventListener('focusout',()=>hi(false));
+  const box=el('input',{type:'checkbox',checked:!q.off,'aria-label':t+' mitnehmen',onchange:()=>{q.off=!box.checked;c.classList.toggle('off',q.off);drawGhost();sum();jSplit()}}),no=btn('×',()=>jTake([q],2),'b x');no.setAttribute('aria-label',t+' ablehnen');no.title='Ablehnen';c.classList.toggle('off',!!q.off);
+  c.append(el('label',{className:'jc'},box),el('button',{type:'button',className:'jm',title:t+' auf der Karte zeigen',onclick:()=>{if(!docked())close();else map.once('moveend',()=>setTimeout(()=>c.scrollIntoView({block:'nearest'}),0));map.setView(q.p,18)}},el('span',{className:'jn',textContent:q.n}),`km ${(q.m/1000).toFixed(2)}`),
+   el('div',{className:'js'},...q.s.map(g=>{const n=g.sign==='x'?'X, '+wayName(g.c):SN[g.sign],b=el('button',{type:'button',title:n+': antippen zum Weglassen oder Mitnehmen','aria-label':n,'aria-pressed':String(g.on),onclick:()=>{g.on=!g.on;b.setAttribute('aria-pressed',String(g.on));drawGhost();sum()}},svg(signSvg(g.sign)));return b})),no);return c};
+ const info=el('p',{style:'margin:12px 0 0'}),sum=()=>{const a=l.flatMap(q=>q.off?[]:q.s.filter(s=>s.on)),n=a.filter(s=>s.sign==='x').length;info.textContent=`Ausgewählt: ${a.length-n} Pfeile und ${n} X. Dafür nötig: ${proj.mats.filter(m=>m.perSign).map(m=>`${a.length*m.perSign} ${m.name}`).join(', ')}, ohne Reserve.`};if(l.length)sum();
+ const cards=l.map(q=>[q,card(q)]),vis=el('div',{id:'j-vis'}),vh=el('h3',{id:'j-vh','aria-live':'polite'}),os=el('summary'),ob=el('div'),out=el('details',{id:'j-out',open:jOpen,ontoggle:()=>jOpen=out.open},os,ob),none=el('div',{},el('p',{style:'margin:8px 0 0',textContent:'In diesem Kartenausschnitt liegt keine Kreuzung mit offenem Vorschlag.'}),el('div',{className:'row'},btn('Alle auf Karte zeigen',()=>map.fitBounds(l.map(q=>q.p),{...PAD(),maxZoom:18}))));
+ let seen=[];const vb=btn('',()=>jTake(seen.filter(q=>!q.off),1),'b p'),ab=btn('Alle übernehmen',()=>jTake(l.filter(q=>!q.off),1)),on1=l=>l.filter(q=>!q.off).length;
  jSplit=()=>{const B=map.getBounds(),y=$('sheet').scrollTop,v=cards.filter(([q])=>B.contains(q.p)),o=cards.filter(([q])=>!B.contains(q.p));seen=v.map(c=>c[0]);vis.replaceChildren(...(v.length?v.map(c=>c[1]):[none]));ob.replaceChildren(...o.map(c=>c[1]));
-  vh.textContent=`Auf der Karte sichtbar (${v.length})`;os.textContent=`Ausserhalb des Ausschnitts (${o.length})`;out.hidden=!o.length;vb.textContent=`Sichtbare übernehmen (${v.length})`;vb.hidden=!v.length||!o.length;ab.className=vb.hidden&&v.length?'b p':'b';ab.textContent=`Alle übernehmen (${l.length})`;$('sheet').scrollTop=y};jSplit();
- sheet('Kreuzungen',rseg(()=>junctions()),el('p',{style:'margin:0',textContent:'Die App vergleicht die Strecke mit dem Wegnetz von swisstopo und schlägt Pfeile und X vor. Gesetzt wird erst, was du übernimmst.'}),
+  vh.textContent=`Auf der Karte sichtbar (${v.length})`;os.textContent=`Ausserhalb des Ausschnitts (${o.length})`;out.hidden=!o.length;vb.textContent=`Sichtbare übernehmen (${on1(seen)})`;vb.hidden=!v.length||!o.length;vb.disabled=!on1(seen);ab.disabled=!on1(l);ab.className=vb.hidden&&v.length?'b p':'b';ab.textContent=`Alle übernehmen (${on1(l)})`;$('sheet').scrollTop=y};jSplit();
+ sheet('Kreuzungen',rseg(()=>junctions()),el('p',{style:'margin:0',textContent:l.length?'Häkchen: Kreuzung mitnehmen. Kilometer: auf der Karte zeigen. Schild: weglassen oder mitnehmen. ×: ablehnen.':'Die App vergleicht die Strecke mit dem Wegnetz von swisstopo und schlägt Pfeile und X vor. Gesetzt wird erst, was du übernimmst.'}),
   lab('Bereich','j-id'),select('j-id',[['','Ganze Strecke'],...proj.stages.map(s=>[s.id,s.name||'Ohne Namen'])],id,v=>id=v),
   check('j-foot','Schmale Fusswege einbeziehen',foot,v=>{foot=v;if(ok){JX.foot=v;jSigns();junctions(null,true)}}),
-  el('div',{className:'row'},Object.assign(btn(ok?'Neu suchen':'Kreuzungen suchen',()=>jSearch(id,foot),'b'+(l.length?'':' p')),{id:'j-go'}),btn('Zurück',()=>stages())),el('p',{className:'meta',id:'j-st',role:'status'}),
+  el('div',{className:'row'},Object.assign(btn(ok?'Neu suchen':'Kreuzungen suchen',()=>jSearch(id,foot),'b'+(l.length?'':' p')),{id:'j-go'}),btn('Zurück',()=>{close();choose('sign')})),el('p',{className:'meta',id:'j-st',role:'status'}),
   ok&&JX.bad>0&&el('p',{style:'margin:4px 0 0;font-weight:600',textContent:`Ein Teil der Wegdaten fehlt (${JX.bad} Kartenstücke). Dort gibt es keine Vorschläge. Bitte nochmals suchen.`}),
   ok&&!l.length&&el('p',{style:'margin:8px 0 0',textContent:!JX.w?'Für dieses Gebiet liefert swisstopo keine Wegdaten.':'Keine offenen Vorschläge.'}),
   l.length>0&&info,ok&&JX.had>0&&el('p',{className:'meta',textContent:`Schon beschildert: ${JX.had}. Deine bestehenden Schilder bleiben unverändert.`}),
   l.length>0&&el('p',{className:'meta',textContent:'Brücken, enge Parallelwege und ungenaue GPX-Tracks können zu Fehlern führen. Bitte durchsehen und den Standort im Gelände anpassen.'}),
-  l.length>0&&el('div',{className:'row'},vb,ab,btn('Vorschau beenden',()=>{JX=null;drawGhost();stages()})),
+  l.length>0&&el('div',{className:'row'},vb,ab,btn('Vorschau beenden',()=>{JX=null;drawGhost();close()})),
   decl>0&&el('div',{className:'row'},btn(`Abgelehnte wieder zeigen (${decl})`,()=>{proj.jx=proj.jx.filter(j=>!(j.r===proj.act&&j.s===2));save();junctions(null,true)})),l.length>0&&vh,l.length>0&&vis,l.length>0&&out);
- $('sheet').scrollTop=y;if(focus){const c=[...$('sheet').querySelectorAll('.tc')].find(c=>+c.dataset.m===focus.m);if(c){if(out.contains(c))out.open=true;c.scrollIntoView({block:'center'});c.classList.add('hit')}}}
+ $('sheet').scrollTop=y;if(focus){const c=[...$('sheet').querySelectorAll('.jr')].find(c=>+c.dataset.m===focus.m);if(c){if(out.contains(c))out.open=true;c.scrollIntoView({block:'center'});c.classList.add('hit')}}}
 function stages(focus,keep){if(!keep){tidy();close()}
- if(!total)return sheet('Teilabschnitte',el('p',{textContent:'Zuerst eine GPX-Datei laden. Danach lässt sich die Strecke in Teilabschnitte teilen.'}),el('div',{className:'row'},btn('GPX-Datei laden',()=>pickFile('gpx'),'b p')));
+ if(!total)return sheet('Teilabschnitte',el('p',{textContent:'Zuerst eine GPX-Datei laden. Danach lässt sich die Strecke in Teilabschnitte teilen.'}),el('div',{className:'row'},btn('Datei öffnen',()=>pickFile(''),'b p')));
  const up=climb(0,total),hp=summit();
  sheet('Teilabschnitte',rseg(()=>stages()),el('p',{style:'margin:0',textContent:`${two()?`Strecke ${proj.act+1}${proj.rn[proj.act]?' '+proj.rn[proj.act]:''}`:proj.name}: ${kmf(total)}${up==null?'':`, rund ${fmt(up)} Höhenmeter`}${hp?`. Höchster Punkt: ${fmt(hp.ele)} m bei km ${(hp.m/1000).toFixed(1)}`:''}`}),
-  el('div',{className:'row'},btn('Auf der Karte teilen',()=>choose('split'),'b p'),btn(jList().length?`Kreuzungen ansehen (${jList().length})`:'Kreuzungen vorschlagen',()=>junctions()),btn('Km-Schilder und höchsten Punkt setzen',autoDist),two()&&btn('Überschneidungen',()=>crossing()),btn('Teams/Personen',()=>team())),
+  el('div',{className:'row'},btn('Auf der Karte teilen',()=>choose('split'),'b p'),two()&&btn('Überschneidungen',()=>crossing()),!docked()&&btn('Teams/Personen',()=>team())),
   ...proj.stages.map((s,i)=>{const it=stageItems(s),a=from(i),h=climb(a,s.end),box=el('div',{className:'st',id:'st-'+s.id});box.style.setProperty('--c',s.color);const send=el('span',{style:'display:contents'}),ds=()=>send.replaceChildren(s.who.startsWith('t:')?btn('Auftrag an Team senden',()=>team('',s.who.slice(2)),'b wa'):wa('Auftrag senden',()=>s.who.startsWith('p:')?s.who.slice(2):'',()=>stageText(s,i)));ds();
    box.append(voice(input('e-name-'+i,s.name,v=>{s.name=v;meta()},{'aria-label':'Name des Teilabschnitts',maxLength:60,onchange:drawTrack})),
     el('p',{className:'meta',style:'margin:8px 0',textContent:`km ${(a/1000).toFixed(1)} bis ${(s.end/1000).toFixed(1)}, Länge ${kmf(s.end-a)}${h==null?'':`, rund ${fmt(h)} Hm`}. Erledigt ${it.filter(o=>o.done).length} von ${it.length}`}),
     swatches(s.color,c=>{s.color=c;meta();box.style.setProperty('--c',c);drawTrack()}),
     lab('Zuständig','e-who-'+i),select('e-who-'+i,whoOpts(),s.who,v=>{s.who=v;meta();ds()}),
-    el('div',{className:'row'},btn('Auf Karte zeigen',()=>{close();map.fitBounds(part(a,s.end),{padding:[40,60]})}),i<proj.stages.length-1&&btn('Ende auf Karte setzen',()=>{moveId=s.id;choose('move')}),send,proj.stages.length>1&&btn('Auflösen',()=>{const u=snap();fold([s.id],(proj.stages[i+1]||proj.stages[i-1]).id);proj.stages.splice(i,1);proj.stages.at(-1).end=total;renum();meta();redraw();stages();toast('Teilabschnitt aufgelöst','Rückgängig',()=>{u();stages()})},'b d')));return box}));
+    el('div',{className:'row'},btn('Auf Karte zeigen',()=>{close();map.fitBounds(part(a,s.end),PAD())}),i<proj.stages.length-1&&btn('Ende auf Karte setzen',()=>{moveId=s.id;choose('move')}),send,proj.stages.length>1&&btn('Auflösen',()=>{const u=snap();fold([s.id],(proj.stages[i+1]||proj.stages[i-1]).id);proj.stages.splice(i,1);proj.stages.at(-1).end=total;renum();meta();redraw();stages();toast('Teilabschnitt aufgelöst','Rückgängig',()=>{u();stages()})},'b d')));return box}));
  if(focus)$('st-'+focus)?.scrollIntoView({block:'start'})}
 const KM=['start','k10','k5','k3','k2','k1','ziel','top'];
 const join=o=>{const x=live().find(q=>q!==o&&q.type==='sign'&&dist([q.lat,q.lng],[o.lat,o.lng])<3);if(x){x.grp||=nid();x.up=Date.now();o.grp=x.grp;o.lat=x.lat;o.lng=x.lng}return o};
@@ -1415,17 +1439,21 @@ let sel=null;
 const remove=l=>{if(!l.length)return;if(l.some(o=>o.id===openId))close();const apply=v=>{l.forEach(o=>{o.del=v;o.up=Date.now()});save();redraw()};sel=null;apply(true);if(!overview&&!$('sheet').hidden&&$('list'))list();
  toast(l.length===1?`${name(l[0])} gelöscht`:`Einträge gelöscht: ${l.length}`,'Rückgängig',()=>{apply(false);if(!overview&&!$('sheet').hidden&&$('list'))list()})};
 const selRow=(o,cb)=>{const c=el('input',{type:'checkbox',className:'del',checked:sel.has(o.id),'aria-label':'Auswählen: '+name(o),onchange:e=>{e.target.checked?sel.add(o.id):sel.delete(o.id);cb()}});return el('li',{},c,el('button',{type:'button',onclick:()=>c.click()},el('span',{className:'ico'},symbol(o)),el('span',{},el('span',{textContent:name(o)}),el('span',{textContent:subT(o)}))))};
-let lf={s:'',open:false};
+let lf={s:'',f:''};
+// Gleiche Reihenfolge für Liste und Abweichung: entlang der Strecke
+const byKm=(a,b)=>rlen()?a.r-b.r||(nearOf(a)?.m??0)-(nearOf(b)?.m??0):b.at-a.at;
+const FILT={'':()=>true,open:o=>!o.done,dev:o=>'!+'.includes(status(o)[1])};
+const fseg=f=>{const d=el('span',{className:'rseg',role:'group','aria-label':'Anzeigen'});for(const[k,t]of[['','Alle'],['open','Offene'],['dev','Abweichende']]){const b=btn(t,()=>{lf.f=k;press(d,b);f()},'');b.id='f-'+(k||'all');b.setAttribute('aria-pressed',String(lf.f===k));d.append(b)}return d};
 function list(keep){if(!keep){sel=null;tidy();close()}const old=keep&&overview?[$('f-filter')?.value||'',$('sheet').scrollTop]:['',0];const act=el('div',{className:'row',id:'l-act'}),ul=el('ul',{id:'list'}),pr=el('p',{className:'meta'}),q=input('f-filter',old[0],()=>draw(),{type:'search',placeholder:'Einträge durchsuchen','aria-label':'Einträge durchsuchen'});
- const draw=()=>{const s=q.value.trim().toLowerCase(),all=live().filter(o=>!lf.s||stageOf(o)?.id===lf.s),r=all.filter(o=>(!lf.open||!o.done)&&(kind(o)+' '+o.title+' '+o.text).toLowerCase().includes(s)).sort((a,b)=>rlen()?a.r-b.r||(nearOf(a)?.m??0)-(nearOf(b)?.m??0):b.at-a.at);pr.textContent=`Erledigt ${all.filter(o=>o.done).length} von ${all.length}`;
+ const draw=()=>{const s=q.value.trim().toLowerCase(),all=live().filter(o=>!lf.s||stageOf(o)?.id===lf.s),r=all.filter(o=>FILT[lf.f](o)&&(kind(o)+' '+o.title+' '+o.text).toLowerCase().includes(s)).sort(byKm);pr.textContent=`Erledigt ${all.filter(o=>o.done).length} von ${all.length}`;
   const bar=()=>{if(!sel)return act.replaceChildren(all.length?btn('Mehrere auswählen',()=>{sel=new Set();draw()}):'');const hit=r.filter(o=>sel.has(o.id)),every=r.length&&hit.length===r.length;
    const d=btn(`Löschen (${hit.length})`,()=>remove(hit),'b d');const off=hit.length&&hit.every(o=>o.done),t=btn(`${off?'Wieder offen':'Erledigt'} (${hit.length})`,()=>{const old=hit.map(o=>[o,{...o}]),u=()=>{redraw();if(!overview&&!$('sheet').hidden&&$('list'))list()};hit.forEach(o=>o.done===!off||tick(o,!off));save();sel=null;u();toast(`${off?'Wieder geöffnet':'Erledigt'}: ${hit.length}`,'Rückgängig',()=>{old.forEach(([o,v])=>Object.assign(o,v,{up:Date.now()}));save();u()})},'b p');
    d.disabled=t.disabled=!hit.length;act.replaceChildren(t,d,btn(every?'Keine auswählen':'Alle auswählen',()=>{sel=new Set(every?[]:r.map(o=>o.id));draw()}),btn('Abbrechen',()=>{sel=null;draw()}))};bar();
-  ul.replaceChildren(...r.map(o=>sel?selRow(o,bar):row(o,subT(o))));if(!r.length)ul.append(el('li',{textContent:all.length?'Kein Eintrag passt.':'Noch keine Einträge. Unten «Schild» oder «Markierung» wählen und auf die Karte tippen.'}))};
+  ul.replaceChildren(...r.map(o=>sel?selRow(o,bar):row(o,(lf.f==='dev'?status(o)[2]+' · ':'')+subT(o))));if(!r.length)ul.append(el('li',{textContent:all.length?'Kein Eintrag passt.':'Noch keine Einträge. «Schild» oder «Notiz» wählen und auf die Karte tippen.'}))};
  ul.addEventListener('ticked',draw);if(!groups().some(s=>s.id===lf.s))lf.s='';draw();
- sheet('Einträge',q,rlen()>0&&el('div',{style:'margin-top:8px'},select('f-ls',[['','Alle Teilabschnitte'],...groups().map(s=>[s.id,s.name])],lf.s,v=>{lf.s=v;draw()})),check('f-open','Nur offene anzeigen',lf.open,v=>{lf.open=v;draw()}),pr,act,ul);if(keep){{const x=btn('×',()=>panel(false),'b x');x.setAttribute('aria-label','Bereich ausblenden');$('sheet').querySelector('header button').replaceWith(x)}$('sheet').scrollTop=old[1];overview=true}}
-function deviation(){const it=live().filter(o=>status(o)[1]!=='✓'),c={};live().forEach(o=>{const k=status(o)[1];c[k]=(c[k]||0)+1});
- sheet('Abweichung Soll / Ist',el('p',{style:'margin:0',textContent:`Wie geplant: ${c['✓']||0}. Offen: ${c['–']||0}. Abweichend: ${c['!']||0}. Zusätzlich: ${c['+']||0}.`}),el('ul',{id:'list'},...it.map(o=>row(o,status(o)[2]+(stageOf(o)?', '+rp(o.r)+stageOf(o).name:'')))),!it.length&&el('p',{textContent:'Keine Abweichungen.'}),el('p',{className:'meta',textContent:`Positionen gelten ab ${POS_TOL} m Unterschied als verschoben. Mengen im Vergleich: siehe Material.`}))}
+ sheet('Liste',q,rlen()>0&&el('div',{style:'margin-top:8px'},select('f-ls',[['','Alle Teilabschnitte'],...groups().map(s=>[s.id,s.name])],lf.s,v=>{lf.s=v;draw()})),fseg(draw),pr,act,ul);if(keep){{const x=btn('×',()=>panel(false),'b x');x.setAttribute('aria-label','Bereich ausblenden');$('sheet').querySelector('header button').replaceWith(x)}$('sheet').scrollTop=old[1];overview=true}}
+function deviation(){const it=live().filter(o=>status(o)[1]!=='✓').sort(byKm),c={};live().forEach(o=>{const k=status(o)[1];c[k]=(c[k]||0)+1});
+ sheet('Abweichung',el('p',{style:'margin:0',textContent:`Wie geplant: ${c['✓']||0}. Offen: ${c['–']||0}. Abweichend: ${c['!']||0}. Zusätzlich: ${c['+']||0}.`}),el('ul',{id:'list'},...it.map(o=>row(o,status(o)[2]+(stageOf(o)?` · ${rp(o.r)}${stageOf(o).name}, km ${(nearOf(o).m/1000).toFixed(1)}`:'')))),!it.length&&el('p',{textContent:'Keine Abweichungen.'}),el('p',{className:'meta',textContent:`Positionen gelten ab ${POS_TOL} m Unterschied als verschoben. Mengen im Vergleich: siehe Material.`}))}
 
 // ---- Zuletzt gewählte Strecken: vollständiger Stand in der Browser-Datenbank ----
 let dbp=null;
@@ -1437,7 +1465,7 @@ const drop=id=>idb('readwrite',o=>o.delete(id)).catch(()=>{});
 const enter=e=>{set.day='all';proj=cleanProj(e.proj);track=cleanTrack(e.track);alt.track=cleanTrack(e.track2);proj.sel=Date.now();heard.clear();skip.clear();prep();save();saveTrack();redraw()};
 const when=t=>new Date(t).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const recentBox=()=>{const box=el('div',{id:'recent'});(async()=>{await record();const l=await recents();if(!l)return box.replaceChildren(el('p',{className:'meta',textContent:'Dieser Browser erlaubt kein Ablegen früherer Strecken.'}));if(!l.length)return box.replaceChildren(el('p',{className:'meta',textContent:'Noch keine Strecke gewählt.'}));
- const li=e=>{const cur=e.id===proj.id;return el('li',{},el('button',{type:'button','aria-current':String(cur),onclick:async()=>{if(cur){close();return fitTrack()}if(!await keep())return;enter(e);close();total?fitTrack():live().length&&map.fitBounds(live().map(posOf),{maxZoom:15,padding:[50,50]});toast(`«${proj.name}» geöffnet`)}},el('span',{},el('span',{textContent:e.name+(cur?' (geöffnet)':'')}),el('span',{textContent:`${when(e.at)} Uhr, ${e.km?kmf(e.km):'ohne GPX'}, Einträge: ${e.n}`}))),!cur&&btn('×',async()=>{await drop(e.id);box.replaceWith(recentBox());toast(`«${e.name}» aus der Liste gelöscht`,'Rückgängig',async()=>{await idb('readwrite',o=>o.put(e)).catch(()=>{});$('recent')?.replaceWith(recentBox())})},'b x'))};
+ const li=e=>{const cur=e.id===proj.id;return el('li',{},el('button',{type:'button','aria-current':String(cur),onclick:async()=>{if(cur){close();return fitTrack()}if(!await keep())return;enter(e);close();total?fitTrack():live().length&&map.fitBounds(live().map(posOf),{maxZoom:15,...PAD()});toast(`«${proj.name}» geöffnet`)}},el('span',{},el('span',{textContent:e.name+(cur?' (geöffnet)':'')}),el('span',{textContent:`${when(e.at)} Uhr, ${e.km?kmf(e.km):'ohne GPX'}, Einträge: ${e.n}`}))),!cur&&btn('×',async()=>{await drop(e.id);box.replaceWith(recentBox());toast(`«${e.name}» aus der Liste gelöscht`,'Rückgängig',async()=>{await idb('readwrite',o=>o.put(e)).catch(()=>{});$('recent')?.replaceWith(recentBox())})},'b x'))};
  box.replaceChildren(el('ul',{className:'rec'},...l.slice(0,5).map(li)),...(l.length>5?[el('details',{},el('summary',{textContent:`Ältere Strecken: ${l.length-5}`,style:'min-height:32px;cursor:pointer;font-weight:600;margin-top:10px'}),el('ul',{className:'rec'},...l.slice(5).map(li)))]:[]));for(const b of box.querySelectorAll('.x'))b.setAttribute('aria-label','Aus der Liste löschen')})();return box};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')record()});
 
@@ -1459,7 +1487,7 @@ const loadGpx=async(t,file='',fresh)=>{const d=readXml(t),g=n=>[...d.getElements
  const u=snap(),oldId=proj.id;if(fresh!==undefined)set.day='all';if(fresh===true){proj=cleanProj({teams:proj.teams,people:proj.people,mats:proj.mats,reserve:proj.reserve,resPct:proj.resPct});track=[];alt.track=[];prep()}if(fresh==='r0'&&proj.act||fresh==='r1'&&!proj.act)swap();const olds=['',...proj.stages.map(q=>q.id)];if(pts.length>1)proj.sel=Date.now();if(pts.length>1){proj.v=4;track=pts;proj.stages=[];proj.rn[proj.act]=nm;if(nm&&proj.name==='Neue Strecke')proj.name=nm}w.forEach(x=>okLL(x.lat,x.lng)&&make({...x,color:START.flag}));let k=0;prep();if(pts.length>1){fold(olds,proj.stages[0].id);proj.items.forEach(o=>{if(!o.del&&!o.done&&o.r===proj.act&&o.tm!=null&&KM.includes(o.sign)){o.del=true;o.up=Date.now()}});k=setKm()}const len=total;if(fresh==='r1'&&proj.act)swap();meta();saveTrack();redraw();fitTrack();two()?crossing():set.ui==='plan'?stages():close();toast(`Strecke geladen: ${kmf(len)}${w.length?`, Wegpunkte: ${w.length}`:''}${k?`, Schilder gesetzt: ${k}`:''}`,'Rückgängig',async()=>{const id=proj.id;u();close();if(id!==oldId)await drop(id)})};
 const merge=(p,t,t2=[])=>{const m=new Map(proj.items.map(o=>[o.id,o]));let n=0;for(const o of p.items){const x=m.get(o.id);if(!x||o.up>x.up){m.set(o.id,o);n++}}const newer=p.up>proj.up,mi={matIst:{},matPlan:{}};for(const src of newer?[proj,p]:[p,proj])for(const f in mi)for(const[k,v]of Object.entries(src[f]))mi[f][k]={...mi[f][k],...v};
  proj={...(newer?p:proj),id:proj.id,items:[...m.values()],matIst:mi.matIst,matPlan:mi.matPlan,chk:{...p.chk,...proj.chk}};if(t.length+t2.length&&(newer||!track.length&&!alt.track.length)){track=t;alt.track=t2}return n};
-const openProj=(p,t,t2=[])=>{const u=snap(),done=msg=>{prep();save();saveTrack();redraw();total?fitTrack():live().length&&map.fitBounds(live().map(posOf),{maxZoom:15,padding:[50,50]});close();toast(msg,'Rückgängig',u)},same=p.id===proj.id;if(same)p.people.forEach(q=>{if(!q.phone)q.phone=proj.people.find(x=>x.id===q.id)?.phone||''}); // Dateien für Helfer kommen ohne Telefonnummern
+const openProj=(p,t,t2=[])=>{const u=snap(),done=msg=>{prep();save();saveTrack();redraw();total?fitTrack():live().length&&map.fitBounds(live().map(posOf),{maxZoom:15,...PAD()});close();toast(msg,'Rückgängig',u)},same=p.id===proj.id;if(same)p.people.forEach(q=>{if(!q.phone)q.phone=proj.people.find(x=>x.id===q.id)?.phone||''}); // Dateien für Helfer kommen ohne Telefonnummern
  if(!live().length&&!total){proj=p;track=t;alt.track=t2;proj.sel=Date.now();return done('Projekt geöffnet')}
  sheet('Projekt öffnen',el('p',{style:'margin:0',textContent:`«${p.name}» mit ${p.items.filter(o=>!o.del).length} Einträgen. ${same?'Es ist ein anderer Stand deines aktuellen Projekts. Zusammenführen übernimmt pro Eintrag die jeweils neuere Fassung.':'Es ist ein anderes Projekt als das aktuell geöffnete.'}`}),el('div',{className:'row'},btn('Zusammenführen',()=>done(`Zusammengeführt, übernommene Einträge: ${merge(p,t,t2)}`),'b'+(same?' p':'')),btn(same?'Aktuelles ersetzen':'Als andere Strecke öffnen',async()=>{if(!same&&!await keep())return;proj=p;track=t;alt.track=t2;proj.sel=Date.now();done(same?'Projekt ersetzt':'Projekt geöffnet')},'b'+(same?'':' p'))))};
 $('file').onchange=async e=>{const fs=[...e.target.files],m=want==='gpx2'?'r1':undefined;want='';e.target.value='';if(!fs.length)return;const g=fs.filter(f=>/\.gpx$/i.test(f.name));
@@ -1481,7 +1509,7 @@ function helpers(){tidy();close();let tel=false;const url=location.protocol==='h
  const names=proj.people.filter(p=>p.name.trim()).length;
  sheet('An Helfer senden',el('p',{style:'margin:0',textContent:'Die Datei enthält alles: Strecke, Schilder, Notizen, Teilabschnitte, Teams und Material. Spätere Änderungen gelangen nicht automatisch zu den Helfern.'}),
   proj.people.length>0&&check('h-tel','Mit Telefonnummern',false,v=>tel=v),proj.people.length>0&&el('p',{className:'meta',style:'margin:0',textContent:names?`Namen der erfassten Personen sind immer dabei (${names}).`:'Ohne Häkchen bleiben die Nummern auf diesem Gerät.'}),
-  el('div',{className:'row'},btn('Datei senden',go,'b p'),btn('Zurück',project)),
+  el('div',{className:'row'},btn('Datei senden',go,'b p'),btn('Zurück',share)),
   el('h3',{textContent:'So öffnen es die Helfer'}),el('ol',{style:'margin:6px 0 0;padding-left:20px'},...['Datei auf dem Handy speichern.','Streckenplaner öffnen und auf «Strecke» tippen.','«Datei öffnen» wählen und die Datei antippen.'].map(t=>el('li',{textContent:t}))),
   url&&el('div',{className:'row'},wa('Anleitung per WhatsApp',()=>'',()=>`Streckenplaner: ${url}\n1. Die Projektdatei auf dem Handy speichern.\n2. Den Link öffnen und auf «Strecke» tippen.\n3. «Datei öffnen» wählen und die Datei antippen.`)))}
 // Punkt auf der Strecke mit Höhe
@@ -1509,30 +1537,37 @@ function garmin(k=proj.act,id=''){if(!total&&!two())return toast('Zuerst eine GP
  sheet('Für Garmin',two()&&lab('Strecke','g-r'),two()&&select('g-r',[0,1].map(j=>[String(j),dl(j)+(proj.rn[j]?': '+proj.rn[j]:'')]),String(k),v=>garmin(v)),
   st.length>1&&lab('Bereich','g-s'),st.length>1&&select('g-s',[['','Ganze Strecke'],...st],id,v=>garmin(k,v)),
   el('p',{style:'margin:12px 0 0',id:'g-n',textContent:parts.length?`Streckenpunkte in der Datei: ${cps.length}. ${parts.join(', ')}.`:'In diesem Bereich gibt es keine Schilder für Garmin. Die Datei enthält nur die Strecke.'}),
-  el('p',{className:'meta',textContent:'Nicht enthalten sind X, Kilometerschilder, Start, Ziel, Markierungen und Schilder mehr als 60 m neben der Strecke.'}),
-  el('div',{className:'row'},btn('FIT-Datei sichern',go,'b p'),btn('Zurück',project)),
+  el('p',{className:'meta',textContent:'Nicht enthalten sind X, Kilometerschilder, Start, Ziel, Notizen und Schilder mehr als 60 m neben der Strecke.'}),
+  el('div',{className:'row'},btn('FIT-Datei sichern',go,'b p'),btn('Zurück',share)),
   el('h3',{textContent:'Per Handy'}),el('p',{style:'margin:4px 0 0',textContent:'Die gesicherte Datei in der Dateien-App antippen und mit Garmin Connect öffnen. Dort die Strecke an das Gerät senden.'}),
   el('h3',{textContent:'Per Kabel'}),el('p',{style:'margin:4px 0 0',textContent:'Die Datei auf dem Gerät in den Ordner «Garmin/NewFiles» kopieren und das Gerät neu starten.'}))}
 function project(){tidy();close();
  sheet('Strecke',lab('Name der Strecke','p-name'),voice(input('p-name',proj.name,v=>{proj.name=v;meta()},{maxLength:80})),
-  el('div',{className:'row'},btn(total?'Andere GPX-Datei laden':'GPX-Datei laden',()=>pickFile('gpx'),'b p'),total&&btn(two()?'Strecken zeigen':'Strecke zeigen',()=>{close();fitTrack()})),
-  el('h3',{textContent:'Strecke selber zeichnen'}),el('div',{className:'row',style:'margin-top:6px'},...DRAW.map(drawLink)),el('p',{className:'meta',style:'margin:6px 0 0',textContent:'Öffnet beim aktuellen Kartenausschnitt. Dort zeichnen, als GPX exportieren und hier laden. SchweizMobil braucht dafür ein Plus-Abo.'}),
-  total&&el('h3',{textContent:'Zwei Strecken'}),total&&!two()&&el('p',{className:'meta',style:'margin:2px 0 0',textContent:'Zum Beispiel Strecke 1 am Montag und Strecke 2 am Dienstag. Die App zeigt, wo Schilder dazwischen umgestellt werden müssen.'}),two()&&el('p',{style:'margin:2px 0 0',textContent:[0,1].map(k=>on(k,()=>`Strecke ${k+1}${proj.rn[k]?' '+proj.rn[k]:''}, ${kmf(total)}`)).join(' | ')}),
-  total&&el('div',{className:'row',style:'margin-top:8px'},...(two()?[btn('Überschneidungen',()=>crossing(),'b p'),btn('Strecke 2 entfernen',dropSecond,'b d')]:[btn('Strecke 2 dazuladen',()=>pickFile('gpx2'))])),
+  el('div',{className:'row'},btn('Datei öffnen',()=>pickFile(''),'b p'),total&&btn(two()?'Strecken zeigen':'Strecke zeigen',()=>{close();fitTrack()})),el('p',{className:'meta',style:'margin:6px 0 0',textContent:'GPX, KML oder Projektdatei. Die App erkennt die Art der Datei selbst.'}),
+  !docked()&&el('div',{className:'row'},isF()&&btn('Teilabschnitte',()=>stages()),btn('Teams/Personen',()=>team()),isF()&&btn('Material',material)),
+  el('div',{className:'row'},btn('Senden und exportieren',share),btn('Einstellungen',settings)),
   el('h3',{textContent:'Zuletzt gewählte Strecken'}),recentBox(),
-  set.ui==='feld'&&el('div',{className:'row'},btn('Teilabschnitte',()=>stages()),btn('Material',material)),el('h3',{textContent:'Sichern und austauschen'}),el('div',{className:'row',style:'margin-top:6px'},btn('An Helfer senden',helpers),total&&btn('Für Garmin',()=>garmin())),el('div',{className:'row',style:'margin-top:8px'},btn('Projektdatei sichern',()=>down(JSON.stringify({...proj,track,track2:alt.track}),'projekt','json','application/json')),btn('Datei öffnen',()=>pickFile('')),btn('GPX',()=>down(gpx(),'teilabschnitte','gpx','application/gpx+xml')),btn('KML',()=>down(kml(),'karte','kml','application/vnd.google-earth.kml+xml'))),
-  el('p',{className:'meta',textContent:'Alles liegt nur in diesem Browser. Andere öffnen die Projektdatei auf ihrem Gerät, und beide Stände lassen sich zusammenführen.'}),
-  el('h3',{textContent:'Team'}),el('div',{className:'row',style:'margin-top:6px'},btn('Teams/Personen',()=>team()),btn('Nachricht schreiben',message)),
-  el('h3',{textContent:'Annäherungsalarm'}),lab('Auslösen ab Distanz in Metern','p-rad'),input('p-rad',set.radius,v=>{set.radius=Math.max(10,num(v,50));saveSet()},{type:'number',min:10,max:1000,step:10}),check('p-speak','Eintrag vorlesen',set.speak,v=>{set.speak=v;saveSet()}),check('p-only','Nur bei offenen Einträgen',set.onlyOpen,v=>{set.onlyOpen=v;saveSet()}),el('div',{className:'row',style:'margin-top:4px'},btn('Ton testen',()=>{beep();if(set.speak)say('Pfeil rechts in 40 Metern')})),
-  docked()&&el('p',{className:'meta',textContent:'Tastenkürzel: S Schild, M Markierung, T Strecke teilen, E Teilabschnitte, L Liste, K Überschneidungen, P rechten Bereich ein- oder ausblenden, Entf geöffneten Eintrag löschen, Esc abbrechen. Dateien lassen sich ins Fenster ziehen.'}),el('h3',{textContent:'Neu beginnen'}),el('div',{className:'row',style:'margin-top:6px'},btn('Neue Strecke',async()=>{if(!await keep())return;const u=snap(),k0={teams:proj.teams,people:proj.people,mats:proj.mats};proj=cleanProj(k0);track=[];alt.track=[];prep();save();saveTrack();redraw();project();toast('Neue Strecke angelegt','Rückgängig',()=>{u();project()})},'b d')),el('div',{className:'row',style:'border-top:1px solid var(--line);padding-top:12px;margin-top:20px'},btn('Impressum',impressum)))}
+  ...(isF()?[]:[el('h3',{textContent:'Strecke selber zeichnen'}),el('div',{className:'row',style:'margin-top:6px'},...DRAW.map(drawLink)),el('p',{className:'meta',style:'margin:6px 0 0',textContent:'Öffnet beim aktuellen Kartenausschnitt. Dort zeichnen, als GPX exportieren und hier laden. SchweizMobil braucht dafür ein Plus-Abo.'}),
+  total&&el('h3',{textContent:'Zwei Strecken'}),total&&!two()&&el('p',{className:'meta',style:'margin:2px 0 0',textContent:'Zum Beispiel Strecke 1 am Montag und Strecke 2 am Dienstag. Die App zeigt, wo Schilder dazwischen umgestellt werden müssen.'}),two()&&el('p',{style:'margin:2px 0 0',textContent:[0,1].map(k=>on(k,()=>`Strecke ${k+1}${proj.rn[k]?' '+proj.rn[k]:''}, ${kmf(total)}`)).join(' | ')}),
+  total&&el('div',{className:'row',style:'margin-top:8px'},...(two()?[btn('Überschneidungen',()=>crossing(),'b p'),btn('Strecke 2 entfernen',dropSecond,'b d')]:[btn('Strecke 2 dazuladen',()=>pickFile('gpx2'))]))]),
+  el('div',{className:'row',style:'border-top:1px solid var(--line);padding-top:12px;margin-top:20px'},btn('Neue Strecke',async()=>{if(!await keep())return;const u=snap(),k0={teams:proj.teams,people:proj.people,mats:proj.mats};proj=cleanProj(k0);track=[];alt.track=[];prep();save();saveTrack();redraw();project();toast('Neue Strecke angelegt','Rückgängig',()=>{u();project()})},'b d')))}
+function share(){tidy();close();
+ sheet('Senden und exportieren',el('div',{className:'opts'},...[['An Helfer senden','Alles in einer Datei, zum Beispiel per WhatsApp',helpers],total&&['Für Garmin','Strecke mit Pfeilen und Warnungen als FIT-Datei',()=>garmin()],['Nachricht schreiben','Freier Text per WhatsApp',message]].filter(Boolean).map(([t,d,f])=>el('button',{type:'button',className:'optb',onclick:f},el('b',{textContent:t}),el('span',{textContent:d})))),
+  el('h3',{textContent:'Weitere Formate'}),el('div',{className:'row',style:'margin-top:6px'},btn('Projektdatei',()=>down(JSON.stringify({...proj,track,track2:alt.track}),'projekt','json','application/json')),btn('GPX',()=>down(gpx(),'teilabschnitte','gpx','application/gpx+xml')),btn('KML',()=>down(kml(),'karte','kml','application/vnd.google-earth.kml+xml')),btn('Excel-Liste Material',csv)),
+  el('p',{className:'meta',textContent:'Die Projektdatei ist deine vollständige Sicherung, mit Telefonnummern. Alle Daten liegen nur in diesem Browser.'}),el('div',{className:'row'},btn('Zurück',project)))}
+function settings(){tidy();close();
+ sheet('Einstellungen',el('h3',{textContent:'Annäherungsalarm'}),lab('Auslösen ab Distanz in Metern','p-rad'),input('p-rad',set.radius,v=>{set.radius=Math.max(10,num(v,50));saveSet()},{type:'number',min:10,max:1000,step:10}),check('p-speak','Eintrag vorlesen',set.speak,v=>{set.speak=v;saveSet()}),check('p-only','Nur bei offenen Einträgen',set.onlyOpen,v=>{set.onlyOpen=v;saveSet()}),el('div',{className:'row',style:'margin-top:4px'},btn('Ton testen',()=>{beep();if(set.speak)say('Pfeil rechts in 40 Metern')})),
+  docked()&&el('h3',{textContent:'Tastenkürzel'}),docked()&&el('p',{className:'meta',textContent:'S Schild, N Notiz, T Strecke teilen, E Teilabschnitte, L Liste, K Überschneidungen, P rechten Bereich ein- oder ausblenden, Entf geöffneten Eintrag löschen, Esc abbrechen. Dateien lassen sich ins Fenster ziehen.'}),
+  el('p',{className:'meta',textContent:'Hintergrundkarte und Ebenen wählst du über den Kartenknopf mit den Schichten.'}),
+  el('div',{className:'row'},btn('Zurück',project),btn('Impressum',impressum)))}
 function impressum(){tidy();close();const I=IMPRESSUM,link=(t,h)=>el('a',{href:h,target:'_blank',rel:'noopener',textContent:t}),p=(...k)=>el('p',{style:'margin:4px 0 0'},...k);let n=0;
  const v=el('button',{type:'button',id:'ver',textContent:`Version ${I.version}, ${I.datum}`,onclick:()=>{if(++n>=5){n=0;ride()}}});
  sheet('Impressum',el('p',{id:'credit'},el('span',{textContent:'Idee | Konzept | Realisierung'}),el('b',{textContent:I.name})),I.adresse&&p(I.adresse),I.email&&p(link(I.email,'mailto:'+I.email)),
   el('h3',{textContent:'Karten und Daten'}),p('© Daten: ',link('swisstopo','https://www.swisstopo.admin.ch/de'),'. Ebenen von ASTRA (Veloland) und BAV (Haltestellen), bezogen über ',link('geo.admin.ch','https://www.geo.admin.ch/de'),'. Diese App ist kein Angebot des Bundes.'),
-  el('h3',{textContent:'Datenschutz'}),p('Strecken, Einträge und Kontakte bleiben in diesem Browser. Kartenausschnitte und Suchbegriffe gehen an geo.admin.ch. Gesprochenes verarbeitet der Dienst des Browsers, je nach Gerät im Internet. An WhatsApp geht nur, was du dort selbst sendest. Projektdateien enthalten die Namen der erfassten Personen, Telefonnummern nur in «Projektdatei sichern» oder wenn du sie beim Senden auswählst.'),
+  el('h3',{textContent:'Datenschutz'}),p('Strecken, Einträge und Kontakte bleiben in diesem Browser. Kartenausschnitte und Suchbegriffe gehen an geo.admin.ch. Gesprochenes verarbeitet der Dienst des Browsers, je nach Gerät im Internet. An WhatsApp geht nur, was du dort selbst sendest. Projektdateien enthalten die Namen der erfassten Personen, Telefonnummern nur in der Projektdatei unter «Weitere Formate» oder wenn du sie beim Senden auswählst.'),
   el('h3',{textContent:'Haftung'}),p('Alle Angaben ohne Gewähr. Distanzen, Material und Signalisation vor Ort prüfen. Der Annäherungsalarm ersetzt nicht die eigene Aufmerksamkeit.'),
   el('h3',{textContent:'Software'}),p('Kartenanzeige mit ',link('Leaflet','https://leafletjs.com'),' (Lizenz BSD-2-Clause).'),
-  v,el('div',{className:'row'},btn('Zurück',project)))}
+  v,el('div',{className:'row'},btn('Zurück',settings)))}
 // Versteckter Gruss: im Impressum fünfmal auf die Version tippen
 let rider=null;
 function ride(){if(rider)return;const bye=()=>toast(`Ziel erreicht! ${IMPRESSUM.name} wünscht gute Fahrt.`);if(!total)return toast('Hier wartet jemand auf eine Strecke. Zuerst eine GPX-Datei laden.');close();follow=false;fitTrack();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return bye();
@@ -1575,7 +1610,7 @@ function team(ed='',snd=''){const y=$('sheet').hidden||$('sh')?.textContent!=='T
  $('sheet').scrollTop=y;if(/^u-[mrs]/.test(af||''))$(af)?.focus({preventScroll:true});
  if((ed||snd)&&$('ed')){const a=$('ed').getBoundingClientRect(),b=$('sheet').getBoundingClientRect();if(a.top<b.top+60||a.top>b.bottom-160)(snd?$('tc-'+snd):$('ed')).scrollIntoView({block:snd?'start':'center'});if(ed.startsWith('p:')&&!$('u-n').value)$('u-n').focus()}}
 function message(){close();let to='';const t=el('textarea',{id:'w-text',className:'t'}),by=()=>t.value.trim();
- sheet('Nachricht',lab('Empfänger','w-to'),select('w-to',contacts(),'',v=>to=v),lab('Text','w-text'),voice(t),el('div',{className:'row'},wa('WhatsApp senden',()=>to,by),btn('Zurück',project)),el('p',{className:'meta',textContent:'WhatsApp öffnet sich mit dem Text. Für eine WhatsApp-Gruppe keinen Empfänger wählen und die Gruppe in WhatsApp antippen. Nummern unter «Teams/Personen» erfassen.'}))}
+ sheet('Nachricht',lab('Empfänger','w-to'),select('w-to',contacts(),'',v=>to=v),lab('Text','w-text'),voice(t),el('div',{className:'row'},wa('WhatsApp senden',()=>to,by),btn('Zurück',share)),el('p',{className:'meta',textContent:'WhatsApp öffnet sich mit dem Text. Für eine WhatsApp-Gruppe keinen Empfänger wählen und die Gruppe in WhatsApp antippen. Nummern unter «Teams/Personen» erfassen.'}))}
 
 // ---- Ebenen ----
 $('lay').onclick=()=>{tidy();close();const o=(type,id,text,checked,f)=>el('label',{className:'opt'},el('input',{type,name:type==='radio'?'base':id,id:'l-'+id,checked,onchange:f}),text);
@@ -1651,13 +1686,13 @@ const big=on=>{const c=document.documentElement.classList;if(c.contains('max')==
 $('full').onclick=()=>big(!document.documentElement.classList.contains('max'));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)big(false)});
 const layout=()=>{const c=document.documentElement.classList;document.querySelector('meta[name=theme-color]').content=set.ui==='feld'?'#141414':'#ffd500';c.toggle('feld',set.ui==='feld');c.toggle('plan',set.ui!=='feld');c.toggle('mob',!docked());c.toggle('zoomkeys',!!set.zoom);if(docked()){big(false);finder(false)}for(const k of['plan','feld'])$('ui-'+k).setAttribute('aria-pressed',String(k===set.ui));map.invalidateSize({pan:false});sizing();profile();field()};
-const setUi=u=>{if(u===set.ui)return;choose(null);set.ui=u;close();layout();setMode(u==='feld'?'ist':'soll');
+const setUi=u=>{if(u===set.ui)return;choose(null);set.ui=u;close();layout();setMode(u==='feld'?'ist':'soll');drawGhost();
  if(u==='feld'){follow=true;if(watch==null&&(total||live().length))$('walk').click()}else if(watch!=null)$('walk').click()};
 $('ui-plan').onclick=()=>setUi('plan');$('ui-feld').onclick=()=>setUi('feld');
 wide.addEventListener('change',()=>{close();layout();drawAll()});addEventListener('resize',()=>{sizing();map.invalidateSize({pan:false});profile();field()});
 // Desktop: Datei hineinziehen und Tastenkürzel
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length){want='';$('file').files=e.dataTransfer.files;$('file').dispatchEvent(new Event('change'))}});
-addEventListener('keydown',e=>{if(set.ui!=='plan'||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select'))return;({delete:()=>{const o=live().find(x=>x.id===openId);o&&remove([o])},s:()=>BAR.sign[1](),m:()=>BAR.mark[1](),e:()=>stages(),l:()=>list(),t:()=>total&&choose('split'),k:()=>two()&&crossing(),p:()=>docked()&&panel($('sheet').hidden)}[e.key.toLowerCase()]||(()=>{}))()});
+addEventListener('keydown',e=>{if(set.ui!=='plan'||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select'))return;({delete:()=>{const o=live().find(x=>x.id===openId);o&&remove([o])},s:()=>BAR.sign[1](),m:()=>BAR.mark[1](),n:()=>BAR.mark[1](),e:()=>stages(),l:()=>list(),t:()=>total&&choose('split'),k:()=>two()&&crossing(),p:()=>docked()&&panel($('sheet').hidden)}[e.key.toLowerCase()]||(()=>{}))()});
 
 // ---- Suche ----
 let st,seq=0;const go=(ll,z)=>{finder(false);$('q').blur();map.setView(ll,z)};
@@ -1673,7 +1708,7 @@ $('q').oninput=()=>{clearTimeout(st);st=setTimeout(find,350)};
 $('q').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click()};
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('hits').hidden=true;tool?choose(null):close()}});
 addEventListener('storage',e=>{if(e.key==='sp.proj'||e.key==='sp.track'||e.key==='sp.track2'){proj=cleanProj(load('sp.proj',{}));track=cleanTrack(load('sp.track',[]));alt.track=cleanTrack(load('sp.track2',[]));prep();close();redraw()}});
-prep();layout();setMode(['soll','ist','abw'].includes(set.mode)?set.mode:'soll');drawTrack();
+prep();layout();setMode(set.ui==='feld'?'ist':set.mode==='abw'?'abw':'soll');drawTrack();
 if(!total&&!live().length)project();else if(docked()&&set.panel)list(true);sizing();field();record();
 if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
