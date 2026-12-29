@@ -809,7 +809,7 @@ a.b{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;tex
 .plan #map{left:84px;right:var(--rw)}.plan.hp #map{bottom:150px}
 .plan .leaflet-bottom{bottom:0}
 .plan #bar{top:0;right:auto;width:84px;padding:0}
-.plan #tools{flex-direction:column}.plan #tools button{flex:none;height:72px}
+.plan #tools{flex-direction:column}.plan #t-mark::before,.plan #t-list::before{content:'';position:absolute;left:12px;right:12px;top:0;height:1px;background:#14141466}.plan #tools button{position:relative}.plan #tools button{flex:none;height:72px}
 .plan #pick{position:absolute;left:94px;top:172px;width:350px;border:0;border-radius:10px;box-shadow:0 2px 10px #0005}
 .plan .signs{max-height:calc(100vh - 570px);min-height:170px}
 .plan #top{left:94px;right:auto;width:380px}.plan #side{right:calc(var(--rw) + 14px)}
@@ -914,7 +914,7 @@ const EMOJIS=['📍','⭐','❤️','👍','❓','⚠️','🚧','⛔','🅿️'
 const COLORS={Rot:'#d8232a',Orange:'#f07d00',Gelb:'#ffd500','Grün':'#2e9e45',Blau:'#1769c2',Violett:'#8a3fa8',Schwarz:'#222222',Weiss:'#ffffff'};
 const BASES=[['ch.swisstopo.pixelkarte-grau','Landeskarte grau'],['ch.swisstopo.pixelkarte-farbe','Landeskarte farbig'],['ch.swisstopo.swissimage','Luftbild']];
 const OVERS=[['ch.swisstopo.swisstlm3d-wanderwege','Wanderwege'],['ch.astra.veloland','Veloland Schweiz'],['ch.bav.haltestellen-oev','öV-Haltestellen']];
-const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'lukas.zemp@gmail.com',version:'1.20',datum:'28.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
+const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'lukas.zemp@gmail.com',version:'1.23',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
 const POS_TOL=10; // Meter, ab denen eine Position als verschoben gilt
 // =====================================================================
 const NORES=new Set(SIGNS.find(g=>g[0]==='Distanzen')[1].map(x=>x[0])); // Start, Ziel, Distanzen und höchster Punkt ohne Reserve
@@ -1349,9 +1349,15 @@ $('file').onchange=async e=>{const fs=[...e.target.files],m=want==='gpx2'?'r1':u
  if(g.length>1){await readFile(g[0],total?true:undefined);await readFile(g[1],'r1');if(g.length>2)toast('Es sind höchstens zwei Strecken möglich. Geladen wurden die ersten beiden.');return}await readFile(fs[0],m)};
 const readFile=async(f,mode)=>{let t;try{t=await f.text();if(t.trimStart().startsWith('<')||t.charCodeAt(0)===0xfeff&&t.slice(1).trimStart().startsWith('<')){const c=t.replace(/^\ufeff/,'').trimStart(),d=readXml(c);if(d.documentElement.localName==='kml'){const u=snap();let n=0;for(const p of d.getElementsByTagNameNS('*','Placemark')){const q=p.getElementsByTagNameNS('*','Point')[0];if(!q)continue;const[lng,lat]=tx(q,'coordinates').split(',');if(okLL(lat,lng)){make({type:'flag',lat,lng,title:tx(p,'name'),text:tx(p,'description')});n++}}save();redraw();close();toast(`Punkte importiert: ${n}`,'Rückgängig',u)}else await loadGpx(c,f.name,mode);return}
   const j=JSON.parse(t);if(j.app==='streckenplaner'){const p=cleanProj(j),old=p.id!==proj.id&&(await recents())?.find(e=>e.id===p.id);if(old){if(!await keep())return;enter(old)}openProj(p,cleanTrack(j.track),cleanTrack(j.track2))}else if(j.features)openProj(cleanProj({id:proj.id,items:j.features.filter(f=>f.geometry?.type==='Point').map(f=>({...f.properties,up:1,lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]}))}),[]);else throw 0}catch{toast('Datei nicht lesbar. Erwartet wird GPX, KML oder eine Projektdatei.')}};
+// Zeichnen in externen Karten, beim aktuellen Ausschnitt
+const RES=[650,500,250,100,50,20,10,5,2.5,2,1,.5,.25,.1];
+const DRAW=[['map.geo.admin.ch',(E,N,m)=>`https://map.geo.admin.ch/#/map?lang=de&center=${E},${N}&z=${RES.reduce((a,x,i)=>Math.abs(Math.log(x/m))<Math.abs(Math.log(RES[a]/m))?i:a,0)}&topic=ech&layers=ch.swisstopo.zeitreihen@year=1864,f;ch.bfs.gebaeude_wohnungs_register,f;ch.bav.haltestellen-oev,f;ch.swisstopo.swisstlm3d-wanderwege,f;ch.astra.wanderland-sperrungen_umleitungen,f&bgLayer=ch.swisstopo.pixelkarte-farbe`],
+ ['SchweizMobil',(E,N,m)=>`https://schweizmobil.ch/de/map?season=summer&bgLayer=pk&layers=&detours=yes&photos=yes&logos=yes&shooting=yes&E=${E}&N=${N}&resolution=${+Math.min(650,Math.max(.5,m)).toFixed(2)}`]];
+const drawLink=([t,f])=>{const a=el('a',{className:'b',textContent:t,target:'_blank',rel:'noopener',title:'Öffnet in einem neuen Tab'}),set1=()=>{const c=map.getCenter(),[E,N]=lv95(c.lat,c.lng);a.href=f(Math.round(E),Math.round(N),156543.034*Math.cos(c.lat*Math.PI/180)/2**map.getZoom())};set1();for(const e of['pointerdown','focus','click'])a.addEventListener(e,set1);return a};
 function project(){tidy();close();
  sheet('Strecke',lab('Name der Strecke','p-name'),voice(input('p-name',proj.name,v=>{proj.name=v;meta()},{maxLength:80})),
   el('div',{className:'row'},btn(total?'Andere GPX-Datei laden':'GPX-Datei laden',()=>pickFile('gpx'),'b p'),total&&btn(two()?'Strecken zeigen':'Strecke zeigen',()=>{close();fitTrack()})),
+  el('h3',{textContent:'Strecke selber zeichnen'}),el('div',{className:'row',style:'margin-top:6px'},...DRAW.map(drawLink)),el('p',{className:'meta',style:'margin:6px 0 0',textContent:'Öffnet beim aktuellen Kartenausschnitt. Dort zeichnen, als GPX exportieren und hier laden. SchweizMobil braucht dafür ein Plus-Abo.'}),
   total&&el('h3',{textContent:'Zwei Strecken'}),total&&!two()&&el('p',{className:'meta',style:'margin:2px 0 0',textContent:'Zum Beispiel Strecke 1 am Montag und Strecke 2 am Dienstag. Die App zeigt, wo Schilder dazwischen umgestellt werden müssen.'}),two()&&el('p',{style:'margin:2px 0 0',textContent:[0,1].map(k=>on(k,()=>`Strecke ${k+1}${proj.rn[k]?' '+proj.rn[k]:''}, ${kmf(total)}`)).join(' | ')}),
   total&&el('div',{className:'row',style:'margin-top:8px'},...(two()?[btn('Überschneidungen',()=>crossing(),'b p'),btn('Strecke 2 entfernen',dropSecond,'b d')]:[btn('Strecke 2 dazuladen',()=>pickFile('gpx2'))])),
   el('h3',{textContent:'Zuletzt gewählte Strecken'}),recentBox(),
