@@ -773,7 +773,7 @@ a.b{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;tex
 .tc{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}.tc h3{margin:0;font-size:17px;overflow-wrap:anywhere}.tc>.meta,.tc .day{margin:2px 0 0}.tc .day{font-weight:600;font-size:14px;margin-top:10px}
 .tl{display:block;width:100%;text-align:left;background:none;border:0;border-left:6px solid var(--c);border-radius:0;padding:4px 10px;margin-top:8px;min-height:44px;font:inherit;color:inherit;cursor:pointer;overflow-wrap:anywhere}.tl b,.tl span{display:block}.tl span{color:var(--mute);font-size:14px}.tl+select{margin-top:8px}.tl:hover{background:var(--soft)}
 .pc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pc button{min-height:44px;max-width:100%;padding:4px 12px;border:1px solid var(--line);border-radius:22px;background:none;font:inherit;color:inherit;cursor:pointer;overflow-wrap:anywhere}.pc button[aria-expanded=true]{border-color:#141414;box-shadow:inset 0 0 0 1px #141414}.pc small{color:var(--mute)}
-.ed{background:var(--soft);border-radius:8px;padding:4px 12px 12px;margin-top:10px}
+.jt button{display:flex;align-items:center;gap:8px;border-radius:8px}.jt svg{width:30px;height:30px;flex:none}.jt button[aria-pressed=true]{border-color:#141414;box-shadow:inset 0 0 0 1px #141414}.jt button[aria-pressed=false]{opacity:.45;text-decoration:line-through}.gh svg{width:28px;height:28px;display:block}.ed{background:var(--soft);border-radius:8px;padding:4px 12px 12px;margin-top:10px}
 .leaflet-tooltip.et{border:0;color:#fff;background:var(--c,#222);font-weight:700;font-size:13px;padding:2px 8px}
 .leaflet-tooltip.et::before,.leaflet-tooltip.nm::before{display:none}
 #sheet{bottom:calc(62px + env(safe-area-inset-bottom));max-height:calc(100% - 62px - env(safe-area-inset-bottom) - 90px);padding-top:0;padding-bottom:16px}
@@ -914,7 +914,7 @@ const EMOJIS=['📍','⭐','❤️','👍','❓','⚠️','🚧','⛔','🅿️'
 const COLORS={Rot:'#d8232a',Orange:'#f07d00',Gelb:'#ffd500','Grün':'#2e9e45',Blau:'#1769c2',Violett:'#8a3fa8',Schwarz:'#222222',Weiss:'#ffffff'};
 const BASES=[['ch.swisstopo.pixelkarte-grau','Landeskarte grau'],['ch.swisstopo.pixelkarte-farbe','Landeskarte farbig'],['ch.swisstopo.swissimage','Luftbild']];
 const OVERS=[['ch.swisstopo.swisstlm3d-wanderwege','Wanderwege'],['ch.astra.veloland','Veloland Schweiz'],['ch.bav.haltestellen-oev','öV-Haltestellen']];
-const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'lukas.zemp@gmail.com',version:'1.23',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
+const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'lukas.zemp@gmail.com',version:'1.24',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
 const POS_TOL=10; // Meter, ab denen eine Position als verschoben gilt
 // =====================================================================
 const NORES=new Set(SIGNS.find(g=>g[0]==='Distanzen')[1].map(x=>x[0])); // Start, Ziel, Distanzen und höchster Punkt ohne Reserve
@@ -947,7 +947,7 @@ const cleanProj=p=>({app:'streckenplaner',id:str(p.id||nid(),60),name:str(p.name
  teams:(p.teams||[]).map(t=>({id:str(t.id,60),name:str(t.name,60)})),people:(p.people||[]).map(t=>({id:str(t.id,60),name:str(t.name,60),phone:str(t.phone,30),team:str(t.team,60)})),
  mats:[...MATERIAL,...(p.mats||[]).filter(m=>!MATERIAL.some(f=>f.id===m.id)).map(m=>({id:str(m.id||nid(),60),name:str(m.name,60),unit:str(m.unit||'Stk.',12),perSign:0}))],
  matIst:amounts(p.matIst,!(p.v>=3)),matPlan:amounts(p.matPlan),v:p.v>=4?4:3,
- reserve:p.reserve!==false,resPct:Math.max(0,num(p.resPct,10)),items:(p.items||[]).map(clean).filter(Boolean).map(o=>{if(!(p.v>=3)&&o.type==='sign'&&(o.sign==='start'||o.sign==='ziel')){o.stage='';o.tm=o.sign==='start'?0:1e12}return o})});
+ reserve:p.reserve!==false,resPct:Math.max(0,num(p.resPct,10)),jx:(p.jx||[]).filter(j=>j&&okLL(j.lat,j.lng)).map(j=>({r:j.r===1?1:0,lat:+j.lat,lng:+j.lng,s:j.s===2?2:1})),items:(p.items||[]).map(clean).filter(Boolean).map(o=>{if(!(p.v>=3)&&o.type==='sign'&&(o.sign==='start'||o.sign==='ziel')){o.stage='';o.tm=o.sign==='start'?0:1e12}return o})});
 const cleanTrack=t=>(Array.isArray(t)?t:[]).filter(p=>Array.isArray(p)&&okLL(p[0],p[1])).map(p=>[+p[0],+p[1],p[2]==null?null:num(p[2],null)]);
 let proj=cleanProj(load('sp.proj',null)||{items:load('kn.items',[])}),track=cleanTrack(load('sp.track',[]));
 const set={base:BASES[0][0],overs:[],names:true,kms:true,zoom:false,hint:true,mini:false,view:[46.82,8.2,8],color:{...START},emoji:EMOJIS[0],sign:'r1',kind:'flag',many:false,signs:[],mode:innerWidth>=900?'soll':'ist',ui:innerWidth>=900?'plan':'feld',radius:50,speak:true,onlyOpen:true,tol:20,day:'all',panel:true,rw:430,...load('sp.set',{})};if(!set.grey){set.grey=true;set.base=BASES[0][0]}
@@ -1082,7 +1082,7 @@ const mark1=o=>{marks.get(o.id)?.remove();marks.delete(o.id);if(o.del||(!shows(o
  marks.set(o.id,m);if(openId===o.id||docked())m.dragging.enable()};
 const drawDev=()=>{devLayer.clearLayers();if(set.mode==='abw')live().forEach(o=>{if(moved(o)>POS_TOL)L.polyline([[o.lat,o.lng],[o.ilat,o.ilng]],{color:'#f07d00',weight:4,dashArray:'6 6',interactive:false}).addTo(devLayer)})};
 const drawAll=()=>{marks.forEach(m=>m.remove());marks.clear();proj.items.forEach(mark1);drawDev()};
-const redraw=()=>{drawTrack();drawAll();profile();if(overview)list(true);field()};
+const redraw=()=>{drawTrack();drawAll();drawGhost();profile();if(overview)list(true);field()};
 const setMode=m=>{set.mode=m;document.documentElement.dataset.mode=m;saveSet();for(const k of['soll','ist','abw'])$('m-'+k).setAttribute('aria-pressed',String(k===m));drawAll()};
 for(const k of['soll','ist','abw'])$('m-'+k).onclick=()=>{close();setMode(k);if(k==='abw')deviation()};
 
@@ -1180,11 +1180,120 @@ const whoOpts=()=>[['','Niemand zugewiesen'],...proj.teams.map(t=>['t:'+t.id,tn(
 const whoName=s=>s.who?whoOpts().find(x=>x[0]===s.who)?.[1]||'':'';
 const stageItems=s=>live().filter(o=>(stageOf(o)?.id??'')===s.id);
 const stageText=(s,i)=>{const l=counts([s]).filter(r=>r.soll);return[`${proj.name}: ${rp(proj.act)}${s.name}`,`km ${(from(i)/1000).toFixed(1)} bis ${(s.end/1000).toFixed(1)} (${kmf(s.end-from(i))})`,whoName(s)&&'Zuständig: '+whoName(s),l.length&&'Material inkl. Reserve:',...l.map(r=>`- ${r.name}: ${r.need} ${r.unit}`),'Start: '+geoUrl(...at(from(i)))].filter(Boolean).join('\n')};
+// ---- Kreuzungen: Wegnetz von swisstopo (Vektorkacheln) mit der Strecke vergleichen ----
+const VTU='https://vectortiles.geo.admin.ch/tiles/ch.swisstopo.base.vt/v1.0.0/',VZ=14,VLAY='transportation';
+const WAYS=['trunk','primary','secondary','tertiary','minor','service','track','path','footway','trail'],FOOT=7; // ab FOOT: schmale Fusswege
+const JT=14,JF=30; // Meter: so nahe gilt ein Weg als Strecke, so weit muss ein anderer Weg wegführen
+const wayName=c=>c<6?'Strasse':c<FOOT?'Weg':'Fussweg';
+const mvtLines=(u,lay=VLAY)=>{let p=0;const out=[],td=new TextDecoder();
+ const vi=()=>{let r=0,s=1,b;do{b=u[p++];r+=(b&127)*s;s*=128}while(b>127);return r};
+ const msg=(end,f)=>{while(p<end){const k=vi(),w=k&7;if(w===2){const e=vi()+p;f(k>>3,e);p=e}else if(w===0)f(k>>3,0,vi());else if(w===5)p+=4;else if(w===1)p+=8;else throw Error('Kachel unlesbar')}};
+ const s=e=>td.decode(u.subarray(p,e));
+ msg(u.length,(n,e)=>{if(n!==3||!e)return;const st=p;let nm='';msg(e,(a,b)=>{if(a===1)nm=s(b)});if(nm!==lay)return;p=st;
+  const ks=[],vs=[],fs=[];let ext=4096;msg(e,(a,b,v)=>{if(a===2)fs.push([p,b]);else if(a===3)ks.push(s(b));else if(a===4){let x=null;msg(b,(c,d,w)=>{if(c===1)x=s(d);else if(d===0)x=w});vs.push(x)}else if(a===5)ext=v});
+  for(const[f0,f1]of fs){p=f0;let t=0,g=null;const tg=[];msg(f1,(a,b,v)=>{if(a===3)t=v;else if(a===4)g=[p,b];else if(a===2)while(p<b)tg.push(vi())});if(t!==2||!g)continue;
+   const pr={};for(let i=0;i+1<tg.length;i+=2)pr[ks[tg[i]]]=vs[tg[i+1]];const c=WAYS.indexOf(pr.class);if(c<0||/^mask/.test(pr.subclass||''))continue;
+   p=g[0];let x=0,y=0,l=null;const z=()=>{const v=vi();return v%2?-(v+1)/2:v/2};
+   while(p<g[1]){const h=vi(),cm=h&7;for(let i=h>>3;i>0;i--){if(cm===7)break;x+=z();y+=z();if(cm===1){l=[];out.push({c,br:pr.brunnel||'',l})}l.push([x/ext,y/ext])}}}});return out};
+const clipT=(a,b)=>{let t0=0,t1=1;for(const k of[0,1]){const d=b[k]-a[k];for(const[q,r]of[[-d,a[k]],[d,1-a[k]]]){if(q===0){if(r<0)return null}else{const t=r/q;if(q<0)t0=Math.max(t0,t);else t1=Math.min(t1,t)}}}
+ const f=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];return t0<t1?[t0?f(t0):a,t1<1?f(t1):b]:null};
+const vtMem=new Map();
+const vtile=async(x,y)=>{const k=x+'/'+y;if(vtMem.has(k))return vtMem.get(k);const r=await fetch(`${VTU}${VZ}/${k}.pbf`,{credentials:'omit',signal:AbortSignal.timeout?.(20000)});
+ if(r.status===404||r.status===204){vtMem.set(k,[]);return[]}if(!r.ok)throw Error('Kachel '+r.status);
+ let b=new Uint8Array(await r.arrayBuffer());if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ const l=mvtLines(b);if(vtMem.size>400)vtMem.clear();vtMem.set(k,l);return l};
+const tileXY=(la,ln)=>{const n=2**VZ;return[(ln+180)/360*n,(1-Math.asinh(Math.tan(la*Math.PI/180))/Math.PI)/2*n]};
+// Kacheln entlang der Strecke zwischen a und z, mit Rand
+const tilesOf=(a,z)=>{const s=new Map();for(let m=a;;m=Math.min(z,m+60)){const[la,ln]=at(m),[x,y]=tileXY(la,ln),d=60/(40075016*Math.cos(la*Math.PI/180)/2**VZ);for(const i of[-d,d])for(const j of[-d,d]){const X=Math.floor(x+i),Y=Math.floor(y+j);s.set(X+'/'+Y,[X,Y])}if(m>=z)break}return[...s.values()]};
+const angD=(a,b)=>((b-a)%360+540)%360-180;
+// Rechnet mit einer festen Momentaufnahme der Strecke, damit ein Wechsel während des Ladens nichts verfälscht
+function findJunctions(tl,a0,z0){const o=at(total/2),kx=R*Math.cos(o[0]*Math.PI/180),xy=(la,ln)=>[(ln-o[1])*kx,(la-o[0])*R],ll=(x,y)=>[o[0]+y/R,o[1]+x/kx];
+ const T=track.map(p=>xy(p[0],p[1])),C=40,G=new Map(),key=(i,j)=>i*1e6+j;
+ for(let i=1;i<T.length;i++){const[p,q]=[T[i-1],T[i]],n=Math.max(1,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/20));let last;for(let k=0;k<=n;k++){const c=key(Math.floor((p[0]+(q[0]-p[0])*k/n)/C),Math.floor((p[1]+(q[1]-p[1])*k/n)/C));if(c===last)continue;last=c;G.has(c)?G.get(c).push(i):G.set(c,[i])}}
+ const hits=(x,y,r)=>{const w=Math.ceil((r+10)/C),ci=Math.floor(x/C),cj=Math.floor(y/C),se=new Set(),l=[];for(let i=-w;i<=w;i++)for(let j=-w;j<=w;j++)for(const k of G.get(key(ci+i,cj+j))||[]){if(se.has(k))continue;se.add(k);const p=T[k-1],q=T[k],dx=q[0]-p[0],dy=q[1]-p[1],L2=dx*dx+dy*dy,t=L2?Math.max(0,Math.min(1,((x-p[0])*dx+(y-p[1])*dy)/L2)):0,d=Math.hypot(p[0]+t*dx-x,p[1]+t*dy-y);if(d<=r)l.push({d,m:cum[k-1]+t*(cum[k]-cum[k-1])})}return l};
+ const nearT=(x,y)=>{let b={d:99,m:0};for(const h of hits(x,y,60))if(h.d<b.d)b=h;return b};
+ // Wegnetz als Graph, nur in der Nähe der Strecke
+ const N=[],E=[],H=new Map(),dup=new Set();
+ const node=(x,y,n0)=>{const i=Math.floor(x),j=Math.floor(y);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const n of H.get(key(i+a,j+b))||[])if(Math.hypot(N[n].x-x,N[n].y-y)<1)return n;const t=n0||nearT(x,y);N.push({x,y,d:t.d,m:t.m,e:[]});const k=key(i,j);H.has(k)?H.get(k).push(N.length-1):H.set(k,[N.length-1]);return N.length-1};
+ const edge=(a,b,c,br)=>{if(a===b)return;const k=a<b?a+'_'+b:b+'_'+a;if(dup.has(k))return;dup.add(k);E.push({a,b,c,br});N[a].e.push(E.length-1);N[b].e.push(E.length-1)};
+ const n2=2**VZ;for(const{x:X,y:Y,l}of tl){const pt=q=>xy(Math.atan(Math.sinh(Math.PI*(1-2*(Y+q[1])/n2)))*180/Math.PI,(X+q[0])/n2*360-180);
+  for(const f of l)for(let i=1;i<f.l.length;i++){const s=clipT(f.l[i-1],f.l[i]);if(!s)continue;const[p,q]=s.map(pt),n=Math.max(1,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/10));let u=null,un=null;
+   for(let k=0;k<=n;k++){const v=[p[0]+(q[0]-p[0])*k/n,p[1]+(q[1]-p[1])*k/n];v.t=nearT(v[0],v[1]);let vn=null;if(u&&(u.t.d<60||v.t.d<60)){un??=node(u[0],u[1],u.t);vn=node(v[0],v[1],v.t);edge(un,vn,f.c,f.br)}u=v;un=vn}}}
+ // Wegenden, die ohne gemeinsamen Punkt auf einem anderen Weg liegen
+ const M=new Map();E.forEach((e,i)=>{const k=key(Math.floor((N[e.a].x+N[e.b].x)/20),Math.floor((N[e.a].y+N[e.b].y)/20));M.has(k)?M.get(k).push(i):M.set(k,[i])});
+ for(let n=0,z=N.length;n<z;n++){if(N[n].e.length!==1)continue;const p=N[n],ci=Math.floor(p.x/10),cj=Math.floor(p.y/10);let best=null;
+  for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const k of M.get(key(ci+i,cj+j))||[]){const e=E[k];if(e.off||e.a===n||e.b===n)continue;const a=N[e.a],b=N[e.b],dx=b.x-a.x,dy=b.y-a.y,t=((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy);if(t<=0||t>=1)continue;const d=Math.hypot(a.x+t*dx-p.x,a.y+t*dy-p.y);if(d<1&&(!best||d<best.d))best={d,e,k}}
+  if(best){const{e,k}=best;e.off=true;for(const q of[e.a,e.b])N[q].e=N[q].e.filter(x=>x!==k);edge(e.a,n,e.c,e.br);edge(n,e.b,e.c,e.br)}}
+ const oth=(e,n)=>E[e].a===n?E[e].b:E[e].a,len=(a,b)=>Math.hypot(N[a].x-N[b].x,N[a].y-N[b].y);
+ // Wege, die die Strecke verlassen
+ const dep=[];
+ E.forEach((e,ei)=>{if(e.off)return;for(const[u,v]of[[e.a,e.b],[e.b,e.a]]){if(!(N[u].d<=JT&&N[v].d>JT)||N[v].m<1||N[v].m>total-1)continue; // Verlängerung vor dem Start und nach dem Ziel zählt nicht
+
+  const from=new Map([[v,null]]),q=[[v,0]];let far=null;while(q.length&&far==null){const[n,w]=q.shift();if(N[n].d>=JF){far=n;break}if(w>180)continue;for(const k of N[n].e){const t=oth(k,n);if(from.has(t)||N[t].d<=JT)continue;from.set(t,n);q.push([t,w+len(n,t)])}}
+  if(far==null)continue;const fw=[];for(let n=far;n!=null;n=from.get(n))fw.unshift(n);
+  let c=u,pv=v,w=0,J=null,br=!!e.br;const ch=[u];while(w<100){if(N[c].e.length>2){J=c;break}const k=N[c].e.find(k=>oth(k,c)!==pv);if(k==null)break;const t=oth(k,c);if(N[t].d>JT)break;br||=!!E[k].br;w+=len(c,t);pv=c;c=t;ch.push(c)}
+  if(J==null){let i=0;ch.forEach((n,k)=>{if(N[n].d<N[ch[i]].d)i=k});ch.length=i+1;if(br)continue;const p=N[ch[i]];
+   if(E.some(x=>!x.off&&x.br&&Math.min(Math.hypot(N[x.a].x-p.x,N[x.a].y-p.y),Math.hypot(N[x.b].x-p.x,N[x.b].y-p.y))<JT))continue}
+  const path=[...ch.reverse(),...fw],s=path[0];let X=path.at(-1);w=0;for(let i=1;i<path.length;i++){w+=len(path[i-1],path[i]);if(w>=12&&N[path[i]].d>=7){X=path[i];break}}
+  dep.push({x:N[s].x,y:N[s].y,m:N[s].m,X:[N[X].x,N[X].y],c:e.c})}});
+ const passes=(x,y)=>{const l=hits(x,y,JT+4).sort((a,b)=>a.m-b.m),g=[];for(const h of l){const q=g.at(-1);if(q&&h.m-q.z<40){q.z=h.m;if(h.d<q.d){q.d=h.d;q.m=h.m}}else g.push({...h,z:h.m})}return g.map(q=>q.m)};
+ const head=(a,b)=>{const[p,q]=[a,b].map(m=>{const t=at(Math.max(0,Math.min(total,m)));return xy(t[0],t[1])});return Math.atan2(q[0]-p[0],q[1]-p[1])*180/Math.PI};
+ const inn=m=>head(m-30,m-6),out=m=>head(m+6,m+30);
+ // Zu Kreuzungen zusammenfassen
+ dep.sort((a,b)=>a.m-b.m);const cl=[];for(const d of dep){const g=cl.findLast(g=>d.m-g.a<=40&&d.m-g.z<=18&&Math.hypot(d.x-g.x,d.y-g.y)<25);if(g){g.l.push(d);g.z=d.m;g.x=g.l.reduce((s,q)=>s+q.x,0)/g.l.length;g.y=g.l.reduce((s,q)=>s+q.y,0)/g.l.length}else cl.push({l:[d],a:d.m,z:d.m,x:d.x,y:d.y})}
+ // Stellen, an denen die Strecke mehrmals durchfährt und sich verzweigt
+ N.forEach(n=>{if(n.e.length<3||n.d>JT||cl.some(g=>Math.hypot(g.x-n.x,g.y-n.y)<25))return;const ps=passes(n.x,n.y).filter(m=>m>15&&m<total-15);if(ps.length<2)return;const arms=[];for(const m of ps)for(const h of[inn(m)+180,out(m)])if(!arms.some(q=>Math.abs(angD(q,h))<35))arms.push(h);if(arms.length>2)cl.push({l:[],a:n.m,z:n.m,x:n.x,y:n.y,arms})});
+ const res=[];for(const g of cl){const ps=passes(g.x,g.y).filter(m=>m>15&&m<total-15),mm=ps.filter(m=>m>=a0&&m<=z0);if(!mm.length)continue;const br=[];
+  for(const d of g.l.sort((a,b)=>a.c-b.c))if(!br.some(q=>Math.hypot(q.X[0]-d.X[0],q.X[1]-d.X[1])<10))br.push(d);
+  res.push({p:ll(g.x,g.y),m:mm[0],br:br.map(d=>({p:ll(...d.X),c:d.c,h:Math.atan2(d.X[0]-g.x,d.X[1]-g.y)*180/Math.PI})),ps:mm.map(m=>({m,i:inn(m),o:out(m)})),arms:g.arms||(ps.length>1?ps.flatMap(m=>[inn(m)+180,out(m)]):[])})}
+ return res.sort((a,b)=>a.m-b.m)}
+const ARW=/^([rlud][123])$/;
+// Schilder je Kreuzung: Pfeil beim Abbiegen oder bei Verwechslungsgefahr, X in jeden anderen Weg
+const signsOf=(q,foot)=>{const br=q.br.filter(b=>foot||b.c<FOOT),l=[];if(!br.length&&!(q.arms.length&&!q.br.length))return[];
+ for(const s of q.ps){const d=angD(s.i,s.o),other=[...br.map(b=>b.h),...q.arms.filter(h=>Math.abs(angD(h,s.o))>35&&Math.abs(angD(h,s.i+180))>35)].map(h=>angD(s.i,h)).filter(b=>Math.abs(b)<=55);let k='';
+  if(Math.abs(d)>35)k=d>0?'r1':'l1';else if(other.length)k=Math.abs(d)>=15&&other.every(b=>b*d<0||Math.abs(b)<Math.abs(d)-10)?(d>0?'r1':'l1'):'u1';
+  if(k){const m=Math.max(0,s.m-10),p=at(m);l.push({sign:k,lat:p[0],lng:p[1],tm:m})}}
+ for(const b of br)l.push({sign:'x',lat:b.p[0],lng:b.p[1],tm:q.ps[0].m,c:b.c});return l};
+let JX=null;const ghost=L.layerGroup().addTo(map);
+const jState=q=>proj.jx.find(j=>j.r===proj.act&&dist([j.lat,j.lng],q.p)<12)?.s||0;
+const jList=()=>JX&&JX.t===track?JX.l.filter(q=>q.s.length&&!jState(q)):[];
+// Schilder, die schon stehen oder am gleichen Tag die andere Strecke sperren würden, fallen weg
+const jSigns=()=>{const mine=live().filter(o=>o.type==='sign'&&(o.sign==='x'||ARW.test(o.sign))&&(o.r===proj.act||o.b)),day=two()&&sameDay();let had=0;
+ for(const q of JX.l){const l=signsOf(q,JX.foot);q.s=l.filter(s=>!mine.some(o=>(o.sign==='x')===(s.sign==='x')&&dist([o.lat,o.lng],[s.lat,s.lng])<15)&&!(day&&s.sign==='x'&&on(1-proj.act,()=>near(s.lat,s.lng).d<JT))).map(s=>({...s,on:true}));if(l.length&&!q.s.length)had++}JX.had=had};
+const drawGhost=()=>{ghost.clearLayers();for(const q of jList()){L.circleMarker(q.p,{radius:13,color:'#141414',weight:2,dashArray:'4 4',fillColor:'#ffd500',fillOpacity:.25}).on('click',e=>{if(tool)return;L.DomEvent.stop(e);junctions(q)}).addTo(ghost);
+ for(const s of q.s)if(s.on)L.marker([s.lat,s.lng],{title:'Vorschlag: '+SN[s.sign],alt:'Vorschlag: '+SN[s.sign],opacity:.6,icon:L.divIcon({className:'gh',html:svg(signSvg(s.sign)),iconSize:[28,28]})}).on('click',()=>{if(!tool)junctions(q)}).addTo(ghost)}};
+const jTake=(l,s)=>{const u=snap();let n=0;for(const q of l){if(s===1)for(const g of q.s)if(g.on){make({type:'sign',sign:g.sign,lat:g.lat,lng:g.lng,tm:g.tm},false);n++}proj.jx.push({r:proj.act,lat:q.p[0],lng:q.p[1],s})}save();redraw();junctions(null,true);toast(s===1?`Schilder gesetzt: ${n}`:'Vorschlag abgelehnt','Rückgängig',()=>{u();if(!$('sheet').hidden&&$('sh')?.textContent==='Kreuzungen')junctions(null,true)})};
+async function jSearch(id,foot){const t=track,s=proj.stages.findIndex(x=>x.id===id),a=s<0?0:from(s),z=s<0?total:proj.stages[s].end,l=tilesOf(a,z),st=$('j-st'),b=$('j-go');
+ if(l.length>300)return toast('Diese Strecke ist zu lang für eine Suche. Bitte einen Teilabschnitt wählen.');
+ b.disabled=true;const tl=[];let i=0,bad=0,done=0;await Promise.all(Array.from({length:6},async()=>{while(i<l.length){const[x,y]=l[i++];try{tl.push({x,y,l:await vtile(x,y)})}catch{bad++}st.textContent=`Wegdaten laden: ${++done} von ${l.length}`}}));
+ if(track!==t){b.disabled=false;return toast('Die Strecke wurde gewechselt. Bitte nochmals suchen.')}
+ if(bad===l.length){b.disabled=false;st.textContent='';return toast('Wegdaten laden nicht. Internetverbindung prüfen.')}
+ st.textContent='Kreuzungen werden gesucht';await new Promise(r=>setTimeout(r,30));
+ try{const w=tl.some(q=>q.l.length);JX={t,id:s<0?'':id,foot,l:findJunctions(tl,a,z),bad,w};jSigns()}catch(e){console.error(e);JX=null;b.disabled=false;st.textContent='';return toast('Die Wegdaten liessen sich nicht auswerten.')}
+ drawGhost();if(!$('sheet').hidden&&$('j-st'))junctions();else toast(`Vorschläge: ${jList().length}`,'Ansehen',()=>junctions())}
+function junctions(focus,keep){const y=keep?$('sheet').scrollTop:0;if(!keep)tidy();close();if(!total)return stages();
+ const ok=JX&&JX.t===track,l=jList(),all=l.flatMap(q=>q.s.filter(s=>s.on)),x=all.filter(s=>s.sign==='x').length;let id=ok?JX.id:'',foot=ok?JX.foot:true;drawGhost();
+ const decl=proj.jx.filter(j=>j.r===proj.act&&j.s===2).length;
+ const card=q=>{const X=q.s.filter(s=>s.sign==='x'),c=el('section',{className:'tc'});c.dataset.m=q.m;c.append(el('h3',{textContent:`km ${(q.m/1000).toFixed(2)}, ${q.br.length>1||!q.br.length?'Kreuzung':'Abzweigung'}`}),
+   el('div',{className:'pc jt'},...q.s.map(s=>{const b=el('button',{type:'button',title:'Antippen zum Weglassen oder Mitnehmen','aria-pressed':String(s.on),onclick:()=>{s.on=!s.on;b.setAttribute('aria-pressed',String(s.on));take.disabled=!q.s.some(g=>g.on);drawGhost();sum()}},svg(signSvg(s.sign)),el('span',{textContent:s.sign==='x'?'X, '+wayName(s.c):SN[s.sign]}));return b})));
+  const take=btn('Übernehmen',()=>jTake([q],1),'b p');take.disabled=!q.s.some(g=>g.on);c.append(el('div',{className:'row'},take,btn('Ablehnen',()=>jTake([q],2)),btn('Auf Karte zeigen',()=>{if(!docked())close();map.setView(q.p,18)})));return c};
+ const info=el('p',{style:'margin:12px 0 0'}),sum=()=>{const a=l.flatMap(q=>q.s.filter(s=>s.on)),n=a.filter(s=>s.sign==='x').length;info.textContent=`Kreuzungen: ${l.length}. Vorgeschlagen: ${a.length-n} Pfeile und ${n} X. Dafür nötig: ${proj.mats.filter(m=>m.perSign).map(m=>`${a.length*m.perSign} ${m.name}`).join(', ')}, ohne Reserve.`};if(l.length)sum();
+ sheet('Kreuzungen',rseg(()=>junctions()),el('p',{style:'margin:0',textContent:'Die App vergleicht die Strecke mit dem Wegnetz von swisstopo und schlägt Pfeile und X vor. Gesetzt wird erst, was du übernimmst.'}),
+  lab('Bereich','j-id'),select('j-id',[['','Ganze Strecke'],...proj.stages.map(s=>[s.id,s.name||'Ohne Namen'])],id,v=>id=v),
+  check('j-foot','Schmale Fusswege einbeziehen',foot,v=>{foot=v;if(ok){JX.foot=v;jSigns();junctions(null,true)}}),
+  el('div',{className:'row'},Object.assign(btn(ok?'Neu suchen':'Kreuzungen suchen',()=>jSearch(id,foot),'b'+(l.length?'':' p')),{id:'j-go'}),btn('Zurück',()=>stages())),el('p',{className:'meta',id:'j-st',role:'status'}),
+  ok&&JX.bad>0&&el('p',{style:'margin:4px 0 0;font-weight:600',textContent:`Ein Teil der Wegdaten fehlt (${JX.bad} Kartenstücke). Dort gibt es keine Vorschläge. Bitte nochmals suchen.`}),
+  ok&&!l.length&&el('p',{style:'margin:8px 0 0',textContent:!JX.w?'Für dieses Gebiet liefert swisstopo keine Wegdaten.':'Keine offenen Vorschläge.'}),
+  l.length>0&&info,ok&&JX.had>0&&el('p',{className:'meta',textContent:`Schon beschildert: ${JX.had}. Deine bestehenden Schilder bleiben unverändert.`}),
+  l.length>0&&el('p',{className:'meta',textContent:'Brücken, enge Parallelwege und ungenaue GPX-Tracks können zu Fehlern führen. Bitte durchsehen und den Standort im Gelände anpassen.'}),
+  l.length>0&&el('div',{className:'row'},btn('Alle übernehmen',()=>jTake(l,1),'b p'),btn('Vorschau beenden',()=>{JX=null;drawGhost();stages()})),
+  decl>0&&el('div',{className:'row'},btn(`Abgelehnte wieder zeigen (${decl})`,()=>{proj.jx=proj.jx.filter(j=>!(j.r===proj.act&&j.s===2));save();junctions(null,true)})),...l.map(card));
+ $('sheet').scrollTop=y;if(focus){const c=[...$('sheet').querySelectorAll('.tc')].find(c=>+c.dataset.m===focus.m);c?.scrollIntoView({block:'center'})}}
 function stages(focus,keep){if(!keep){tidy();close()}
  if(!total)return sheet('Teilabschnitte',el('p',{textContent:'Zuerst eine GPX-Datei laden. Danach lässt sich die Strecke in Teilabschnitte teilen.'}),el('div',{className:'row'},btn('GPX-Datei laden',()=>pickFile('gpx'),'b p')));
  const up=climb(0,total),hp=summit();
  sheet('Teilabschnitte',rseg(()=>stages()),el('p',{style:'margin:0',textContent:`${two()?`Strecke ${proj.act+1}${proj.rn[proj.act]?' '+proj.rn[proj.act]:''}`:proj.name}: ${kmf(total)}${up==null?'':`, rund ${fmt(up)} Höhenmeter`}${hp?`. Höchster Punkt: ${fmt(hp.ele)} m bei km ${(hp.m/1000).toFixed(1)}`:''}`}),
-  el('div',{className:'row'},btn('Auf der Karte teilen',()=>choose('split'),'b p'),btn('Km-Schilder und höchsten Punkt setzen',autoDist),two()&&btn('Überschneidungen',()=>crossing()),btn('Teams/Personen',()=>team())),
+  el('div',{className:'row'},btn('Auf der Karte teilen',()=>choose('split'),'b p'),btn(jList().length?`Kreuzungen ansehen (${jList().length})`:'Kreuzungen vorschlagen',()=>junctions()),btn('Km-Schilder und höchsten Punkt setzen',autoDist),two()&&btn('Überschneidungen',()=>crossing()),btn('Teams/Personen',()=>team())),
   ...proj.stages.map((s,i)=>{const it=stageItems(s),a=from(i),h=climb(a,s.end),box=el('div',{className:'st',id:'st-'+s.id});box.style.setProperty('--c',s.color);const send=el('span',{style:'display:contents'}),ds=()=>send.replaceChildren(s.who.startsWith('t:')?btn('Auftrag an Team senden',()=>team('',s.who.slice(2)),'b wa'):wa('Auftrag senden',()=>s.who.startsWith('p:')?s.who.slice(2):'',()=>stageText(s,i)));ds();
    box.append(voice(input('e-name-'+i,s.name,v=>{s.name=v;meta()},{'aria-label':'Name des Teilabschnitts',maxLength:60,onchange:drawTrack})),
     el('p',{className:'meta',style:'margin:8px 0',textContent:`km ${(a/1000).toFixed(1)} bis ${(s.end/1000).toFixed(1)}, Länge ${kmf(s.end-a)}${h==null?'':`, rund ${fmt(h)} Hm`}. Erledigt ${it.filter(o=>o.done).length} von ${it.length}`}),
