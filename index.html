@@ -773,7 +773,7 @@ a.b{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;tex
 .tc{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}.tc h3{margin:0;font-size:17px;overflow-wrap:anywhere}.tc>.meta,.tc .day{margin:2px 0 0}.tc .day{font-weight:600;font-size:14px;margin-top:10px}
 .tl{display:block;width:100%;text-align:left;background:none;border:0;border-left:6px solid var(--c);border-radius:0;padding:4px 10px;margin-top:8px;min-height:44px;font:inherit;color:inherit;cursor:pointer;overflow-wrap:anywhere}.tl b,.tl span{display:block}.tl span{color:var(--mute);font-size:14px}.tl+select{margin-top:8px}.tl:hover{background:var(--soft)}
 .pc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pc button{min-height:44px;max-width:100%;padding:4px 12px;border:1px solid var(--line);border-radius:22px;background:none;font:inherit;color:inherit;cursor:pointer;overflow-wrap:anywhere}.pc button[aria-expanded=true]{border-color:#141414;box-shadow:inset 0 0 0 1px #141414}.pc small{color:var(--mute)}
-.jt button{display:flex;align-items:center;gap:8px;border-radius:8px}.jt svg{width:30px;height:30px;flex:none}.jt button[aria-pressed=true]{border-color:#141414;box-shadow:inset 0 0 0 1px #141414}.jt button[aria-pressed=false]{opacity:.45;text-decoration:line-through}.gh svg{width:28px;height:28px;display:block}.ed{background:var(--soft);border-radius:8px;padding:4px 12px 12px;margin-top:10px}
+.jn{display:inline-block;min-width:26px;height:26px;border-radius:13px;background:#141414;color:#ffd500;font:700 14px/26px sans-serif;text-align:center;padding:0 4px;box-sizing:border-box;margin-right:8px}.gj div{width:26px;height:26px;border-radius:13px;background:#141414;color:#ffd500;font:700 13px/22px sans-serif;text-align:center;border:2px solid #ffd500;box-sizing:border-box}.gj.hi div{background:#ffd500;color:#141414;border-color:#141414;scale:1.5}.tc.hit{border-color:#141414;box-shadow:inset 0 0 0 1px #141414}#j-out{margin-top:16px}#j-out summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:700}#j-vh{margin-top:18px}.jt button{display:flex;align-items:center;gap:8px;border-radius:8px}.jt svg{width:30px;height:30px;flex:none}.jt button[aria-pressed=true]{border-color:#141414;box-shadow:inset 0 0 0 1px #141414}.jt button[aria-pressed=false]{opacity:.45;text-decoration:line-through}.gh svg{width:28px;height:28px;display:block}.ed{background:var(--soft);border-radius:8px;padding:4px 12px 12px;margin-top:10px}
 .leaflet-tooltip.et{border:0;color:#fff;background:var(--c,#222);font-weight:700;font-size:13px;padding:2px 8px}
 .leaflet-tooltip.et::before,.leaflet-tooltip.nm::before{display:none}
 #sheet{bottom:calc(62px + env(safe-area-inset-bottom));max-height:calc(100% - 62px - env(safe-area-inset-bottom) - 90px);padding-top:0;padding-bottom:16px}
@@ -914,7 +914,7 @@ const EMOJIS=['📍','⭐','❤️','👍','❓','⚠️','🚧','⛔','🅿️'
 const COLORS={Rot:'#d8232a',Orange:'#f07d00',Gelb:'#ffd500','Grün':'#2e9e45',Blau:'#1769c2',Violett:'#8a3fa8',Schwarz:'#222222',Weiss:'#ffffff'};
 const BASES=[['ch.swisstopo.pixelkarte-grau','Landeskarte grau'],['ch.swisstopo.pixelkarte-farbe','Landeskarte farbig'],['ch.swisstopo.swissimage','Luftbild']];
 const OVERS=[['ch.swisstopo.swisstlm3d-wanderwege','Wanderwege'],['ch.astra.veloland','Veloland Schweiz'],['ch.bav.haltestellen-oev','öV-Haltestellen']];
-const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'lukas.zemp@gmail.com',version:'1.24',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
+const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'',version:'1.26',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
 const POS_TOL=10; // Meter, ab denen eine Position als verschoben gilt
 // =====================================================================
 const NORES=new Set(SIGNS.find(g=>g[0]==='Distanzen')[1].map(x=>x[0])); // Start, Ziel, Distanzen und höchster Punkt ohne Reserve
@@ -947,7 +947,7 @@ const cleanProj=p=>({app:'streckenplaner',id:str(p.id||nid(),60),name:str(p.name
  teams:(p.teams||[]).map(t=>({id:str(t.id,60),name:str(t.name,60)})),people:(p.people||[]).map(t=>({id:str(t.id,60),name:str(t.name,60),phone:str(t.phone,30),team:str(t.team,60)})),
  mats:[...MATERIAL,...(p.mats||[]).filter(m=>!MATERIAL.some(f=>f.id===m.id)).map(m=>({id:str(m.id||nid(),60),name:str(m.name,60),unit:str(m.unit||'Stk.',12),perSign:0}))],
  matIst:amounts(p.matIst,!(p.v>=3)),matPlan:amounts(p.matPlan),v:p.v>=4?4:3,
- reserve:p.reserve!==false,resPct:Math.max(0,num(p.resPct,10)),jx:(p.jx||[]).filter(j=>j&&okLL(j.lat,j.lng)).map(j=>({r:j.r===1?1:0,lat:+j.lat,lng:+j.lng,s:j.s===2?2:1})),items:(p.items||[]).map(clean).filter(Boolean).map(o=>{if(!(p.v>=3)&&o.type==='sign'&&(o.sign==='start'||o.sign==='ziel')){o.stage='';o.tm=o.sign==='start'?0:1e12}return o})});
+ reserve:p.reserve!==false,resPct:Math.max(0,num(p.resPct,10)),jx:(p.jx||[]).filter(j=>j&&okLL(j.lat,j.lng)).map(j=>({r:j.r===1?1:0,lat:+j.lat,lng:+j.lng,s:j.s===2?2:1,u:j.u?1:0})),items:(p.items||[]).map(clean).filter(Boolean).map(o=>{if(!(p.v>=3)&&o.type==='sign'&&(o.sign==='start'||o.sign==='ziel')){o.stage='';o.tm=o.sign==='start'?0:1e12}return o})});
 const cleanTrack=t=>(Array.isArray(t)?t:[]).filter(p=>Array.isArray(p)&&okLL(p[0],p[1])).map(p=>[+p[0],+p[1],p[2]==null?null:num(p[2],null)]);
 let proj=cleanProj(load('sp.proj',null)||{items:load('kn.items',[])}),track=cleanTrack(load('sp.track',[]));
 const set={base:BASES[0][0],overs:[],names:true,kms:true,zoom:false,hint:true,mini:false,view:[46.82,8.2,8],color:{...START},emoji:EMOJIS[0],sign:'r1',kind:'flag',many:false,signs:[],mode:innerWidth>=900?'soll':'ist',ui:innerWidth>=900?'plan':'feld',radius:50,speak:true,onlyOpen:true,tol:20,day:'all',panel:true,rw:430,...load('sp.set',{})};if(!set.grey){set.grey=true;set.base=BASES[0][0]}
@@ -1248,21 +1248,23 @@ function findJunctions(tl,a0,z0){const o=at(total/2),kx=R*Math.cos(o[0]*Math.PI/
   res.push({p:ll(g.x,g.y),m:mm[0],br:br.map(d=>({p:ll(...d.X),c:d.c,h:Math.atan2(d.X[0]-g.x,d.X[1]-g.y)*180/Math.PI})),ps:mm.map(m=>({m,i:inn(m),o:out(m)})),arms:g.arms||(ps.length>1?ps.flatMap(m=>[inn(m)+180,out(m)]):[])})}
  return res.sort((a,b)=>a.m-b.m)}
 const ARW=/^([rlud][123])$/;
-// Schilder je Kreuzung: Pfeil beim Abbiegen oder bei Verwechslungsgefahr, X in jeden anderen Weg
+// Schilder je Kreuzung: Pfeil in Fahrtrichtung, geradeaus Pfeil rauf, X in jeden anderen Weg
 const signsOf=(q,foot)=>{const br=q.br.filter(b=>foot||b.c<FOOT),l=[];if(!br.length&&!(q.arms.length&&!q.br.length))return[];
  for(const s of q.ps){const d=angD(s.i,s.o),other=[...br.map(b=>b.h),...q.arms.filter(h=>Math.abs(angD(h,s.o))>35&&Math.abs(angD(h,s.i+180))>35)].map(h=>angD(s.i,h)).filter(b=>Math.abs(b)<=55);let k='';
-  if(Math.abs(d)>35)k=d>0?'r1':'l1';else if(other.length)k=Math.abs(d)>=15&&other.every(b=>b*d<0||Math.abs(b)<Math.abs(d)-10)?(d>0?'r1':'l1'):'u1';
+  if(Math.abs(d)>35)k=d>0?'r1':'l1';else k=Math.abs(d)>=15&&other.length&&other.every(b=>b*d<0||Math.abs(b)<Math.abs(d)-10)?(d>0?'r1':'l1'):'u1';
   if(k){const m=Math.max(0,s.m-10),p=at(m);l.push({sign:k,lat:p[0],lng:p[1],tm:m})}}
  for(const b of br)l.push({sign:'x',lat:b.p[0],lng:b.p[1],tm:q.ps[0].m,c:b.c});return l};
 let JX=null;const ghost=L.layerGroup().addTo(map);
-const jState=q=>proj.jx.find(j=>j.r===proj.act&&dist([j.lat,j.lng],q.p)<12)?.s||0;
+const jAt=q=>j=>j.r===proj.act&&dist([j.lat,j.lng],q.p)<12;
+// Vor v1.25 übernommene Kreuzungen (ohne u) nochmals zeigen, damit fehlende Pfeile rauf ergänzt werden können
+const jState=q=>{const j=proj.jx.find(jAt(q));return j&&(j.s===2||j.u)?j.s:0};
 const jList=()=>JX&&JX.t===track?JX.l.filter(q=>q.s.length&&!jState(q)):[];
 // Schilder, die schon stehen oder am gleichen Tag die andere Strecke sperren würden, fallen weg
 const jSigns=()=>{const mine=live().filter(o=>o.type==='sign'&&(o.sign==='x'||ARW.test(o.sign))&&(o.r===proj.act||o.b)),day=two()&&sameDay();let had=0;
- for(const q of JX.l){const l=signsOf(q,JX.foot);q.s=l.filter(s=>!mine.some(o=>(o.sign==='x')===(s.sign==='x')&&dist([o.lat,o.lng],[s.lat,s.lng])<15)&&!(day&&s.sign==='x'&&on(1-proj.act,()=>near(s.lat,s.lng).d<JT))).map(s=>({...s,on:true}));if(l.length&&!q.s.length)had++}JX.had=had};
-const drawGhost=()=>{ghost.clearLayers();for(const q of jList()){L.circleMarker(q.p,{radius:13,color:'#141414',weight:2,dashArray:'4 4',fillColor:'#ffd500',fillOpacity:.25}).on('click',e=>{if(tool)return;L.DomEvent.stop(e);junctions(q)}).addTo(ghost);
+ for(const q of JX.l){const l=signsOf(q,JX.foot);q.s=l.filter(s=>!mine.some(o=>(o.sign==='x')===(s.sign==='x')&&dist([o.lat,o.lng],[s.lat,s.lng])<15)&&!(day&&s.sign==='x'&&on(1-proj.act,()=>near(s.lat,s.lng).d<JT))).map(s=>({...s,on:true}));if(l.length&&!q.s.length)had++}JX.had=had;let n=0;JX.l.forEach(q=>q.n=q.s.length&&!jState(q)?++n:0)};
+const drawGhost=()=>{ghost.clearLayers();for(const q of jList()){const t=`Kreuzung ${q.n}`;q.mk=L.marker(q.p,{zIndexOffset:1500,title:t,alt:t,icon:L.divIcon({className:'gj',html:el('div',{textContent:q.n}),iconSize:[26,26],iconAnchor:[13,46]})}).on('click',()=>{if(!tool)junctions(q)}).addTo(ghost);
  for(const s of q.s)if(s.on)L.marker([s.lat,s.lng],{title:'Vorschlag: '+SN[s.sign],alt:'Vorschlag: '+SN[s.sign],opacity:.6,icon:L.divIcon({className:'gh',html:svg(signSvg(s.sign)),iconSize:[28,28]})}).on('click',()=>{if(!tool)junctions(q)}).addTo(ghost)}};
-const jTake=(l,s)=>{const u=snap();let n=0;for(const q of l){if(s===1)for(const g of q.s)if(g.on){make({type:'sign',sign:g.sign,lat:g.lat,lng:g.lng,tm:g.tm},false);n++}proj.jx.push({r:proj.act,lat:q.p[0],lng:q.p[1],s})}save();redraw();junctions(null,true);toast(s===1?`Schilder gesetzt: ${n}`:'Vorschlag abgelehnt','Rückgängig',()=>{u();if(!$('sheet').hidden&&$('sh')?.textContent==='Kreuzungen')junctions(null,true)})};
+const jTake=(l,s)=>{const u=snap();let n=0;for(const q of l){if(s===1)for(const g of q.s)if(g.on){make({type:'sign',sign:g.sign,lat:g.lat,lng:g.lng,tm:g.tm},false);n++}proj.jx=proj.jx.filter(j=>!jAt(q)(j));proj.jx.push({r:proj.act,lat:q.p[0],lng:q.p[1],s,u:1})}save();redraw();junctions(null,true);toast(s===1?`Schilder gesetzt: ${n}`:'Vorschlag abgelehnt','Rückgängig',()=>{u();if(!$('sheet').hidden&&$('sh')?.textContent==='Kreuzungen')junctions(null,true)})};
 async function jSearch(id,foot){const t=track,s=proj.stages.findIndex(x=>x.id===id),a=s<0?0:from(s),z=s<0?total:proj.stages[s].end,l=tilesOf(a,z),st=$('j-st'),b=$('j-go');
  if(l.length>300)return toast('Diese Strecke ist zu lang für eine Suche. Bitte einen Teilabschnitt wählen.');
  b.disabled=true;const tl=[];let i=0,bad=0,done=0;await Promise.all(Array.from({length:6},async()=>{while(i<l.length){const[x,y]=l[i++];try{tl.push({x,y,l:await vtile(x,y)})}catch{bad++}st.textContent=`Wegdaten laden: ${++done} von ${l.length}`}}));
@@ -1271,13 +1273,19 @@ async function jSearch(id,foot){const t=track,s=proj.stages.findIndex(x=>x.id===
  st.textContent='Kreuzungen werden gesucht';await new Promise(r=>setTimeout(r,30));
  try{const w=tl.some(q=>q.l.length);JX={t,id:s<0?'':id,foot,l:findJunctions(tl,a,z),bad,w};jSigns()}catch(e){console.error(e);JX=null;b.disabled=false;st.textContent='';return toast('Die Wegdaten liessen sich nicht auswerten.')}
  drawGhost();if(!$('sheet').hidden&&$('j-st'))junctions();else toast(`Vorschläge: ${jList().length}`,'Ansehen',()=>junctions())}
+// Liste folgt dem Kartenausschnitt
+let jSplit=null,jOpen=false;map.on('moveend resize',()=>{if(jSplit&&$('j-vis'))jSplit()});
 function junctions(focus,keep){const y=keep?$('sheet').scrollTop:0;if(!keep)tidy();close();if(!total)return stages();
  const ok=JX&&JX.t===track,l=jList(),all=l.flatMap(q=>q.s.filter(s=>s.on)),x=all.filter(s=>s.sign==='x').length;let id=ok?JX.id:'',foot=ok?JX.foot:true;drawGhost();
  const decl=proj.jx.filter(j=>j.r===proj.act&&j.s===2).length;
- const card=q=>{const X=q.s.filter(s=>s.sign==='x'),c=el('section',{className:'tc'});c.dataset.m=q.m;c.append(el('h3',{textContent:`km ${(q.m/1000).toFixed(2)}, ${q.br.length>1||!q.br.length?'Kreuzung':'Abzweigung'}`}),
+ const card=q=>{const X=q.s.filter(s=>s.sign==='x'),c=el('section',{className:'tc'});c.dataset.m=q.m;const hi=v=>q.mk?.getElement()?.classList.toggle('hi',v);c.onmouseenter=()=>hi(true);c.onmouseleave=()=>hi(false);c.addEventListener('focusin',()=>hi(true));c.addEventListener('focusout',()=>hi(false));c.append(el('h3',{},el('span',{className:'jn',textContent:q.n}),`km ${(q.m/1000).toFixed(2)}, ${q.br.length>1||!q.br.length?'Kreuzung':'Abzweigung'}`),
    el('div',{className:'pc jt'},...q.s.map(s=>{const b=el('button',{type:'button',title:'Antippen zum Weglassen oder Mitnehmen','aria-pressed':String(s.on),onclick:()=>{s.on=!s.on;b.setAttribute('aria-pressed',String(s.on));take.disabled=!q.s.some(g=>g.on);drawGhost();sum()}},svg(signSvg(s.sign)),el('span',{textContent:s.sign==='x'?'X, '+wayName(s.c):SN[s.sign]}));return b})));
-  const take=btn('Übernehmen',()=>jTake([q],1),'b p');take.disabled=!q.s.some(g=>g.on);c.append(el('div',{className:'row'},take,btn('Ablehnen',()=>jTake([q],2)),btn('Auf Karte zeigen',()=>{if(!docked())close();map.setView(q.p,18)})));return c};
+  const take=btn('Übernehmen',()=>jTake([q],1),'b p');take.disabled=!q.s.some(g=>g.on);c.append(el('div',{className:'row'},take,btn('Ablehnen',()=>jTake([q],2)),btn('Auf Karte zeigen',()=>{if(!docked())close();else map.once('moveend',()=>setTimeout(()=>c.scrollIntoView({block:'center'}),0));map.setView(q.p,18)})));return c};
  const info=el('p',{style:'margin:12px 0 0'}),sum=()=>{const a=l.flatMap(q=>q.s.filter(s=>s.on)),n=a.filter(s=>s.sign==='x').length;info.textContent=`Kreuzungen: ${l.length}. Vorgeschlagen: ${a.length-n} Pfeile und ${n} X. Dafür nötig: ${proj.mats.filter(m=>m.perSign).map(m=>`${a.length*m.perSign} ${m.name}`).join(', ')}, ohne Reserve.`};if(l.length)sum();
+ const cards=l.map(q=>[q,card(q)]),vis=el('div',{id:'j-vis'}),vh=el('h3',{id:'j-vh','aria-live':'polite'}),os=el('summary'),ob=el('div'),out=el('details',{id:'j-out',open:jOpen,ontoggle:()=>jOpen=out.open},os,ob),none=el('div',{},el('p',{style:'margin:8px 0 0',textContent:'In diesem Kartenausschnitt liegt keine Kreuzung mit offenem Vorschlag.'}),el('div',{className:'row'},btn('Alle auf Karte zeigen',()=>map.fitBounds(l.map(q=>q.p),{padding:[40,60],maxZoom:18}))));
+ let seen=[];const vb=btn('',()=>jTake(seen,1),'b p'),ab=btn('Alle übernehmen',()=>jTake(l,1));
+ jSplit=()=>{const B=map.getBounds(),y=$('sheet').scrollTop,v=cards.filter(([q])=>B.contains(q.p)),o=cards.filter(([q])=>!B.contains(q.p));seen=v.map(c=>c[0]);vis.replaceChildren(...(v.length?v.map(c=>c[1]):[none]));ob.replaceChildren(...o.map(c=>c[1]));
+  vh.textContent=`Auf der Karte sichtbar (${v.length})`;os.textContent=`Ausserhalb des Ausschnitts (${o.length})`;out.hidden=!o.length;vb.textContent=`Sichtbare übernehmen (${v.length})`;vb.hidden=!v.length||!o.length;ab.className=vb.hidden&&v.length?'b p':'b';ab.textContent=`Alle übernehmen (${l.length})`;$('sheet').scrollTop=y};jSplit();
  sheet('Kreuzungen',rseg(()=>junctions()),el('p',{style:'margin:0',textContent:'Die App vergleicht die Strecke mit dem Wegnetz von swisstopo und schlägt Pfeile und X vor. Gesetzt wird erst, was du übernimmst.'}),
   lab('Bereich','j-id'),select('j-id',[['','Ganze Strecke'],...proj.stages.map(s=>[s.id,s.name||'Ohne Namen'])],id,v=>id=v),
   check('j-foot','Schmale Fusswege einbeziehen',foot,v=>{foot=v;if(ok){JX.foot=v;jSigns();junctions(null,true)}}),
@@ -1286,9 +1294,9 @@ function junctions(focus,keep){const y=keep?$('sheet').scrollTop:0;if(!keep)tidy
   ok&&!l.length&&el('p',{style:'margin:8px 0 0',textContent:!JX.w?'Für dieses Gebiet liefert swisstopo keine Wegdaten.':'Keine offenen Vorschläge.'}),
   l.length>0&&info,ok&&JX.had>0&&el('p',{className:'meta',textContent:`Schon beschildert: ${JX.had}. Deine bestehenden Schilder bleiben unverändert.`}),
   l.length>0&&el('p',{className:'meta',textContent:'Brücken, enge Parallelwege und ungenaue GPX-Tracks können zu Fehlern führen. Bitte durchsehen und den Standort im Gelände anpassen.'}),
-  l.length>0&&el('div',{className:'row'},btn('Alle übernehmen',()=>jTake(l,1),'b p'),btn('Vorschau beenden',()=>{JX=null;drawGhost();stages()})),
-  decl>0&&el('div',{className:'row'},btn(`Abgelehnte wieder zeigen (${decl})`,()=>{proj.jx=proj.jx.filter(j=>!(j.r===proj.act&&j.s===2));save();junctions(null,true)})),...l.map(card));
- $('sheet').scrollTop=y;if(focus){const c=[...$('sheet').querySelectorAll('.tc')].find(c=>+c.dataset.m===focus.m);c?.scrollIntoView({block:'center'})}}
+  l.length>0&&el('div',{className:'row'},vb,ab,btn('Vorschau beenden',()=>{JX=null;drawGhost();stages()})),
+  decl>0&&el('div',{className:'row'},btn(`Abgelehnte wieder zeigen (${decl})`,()=>{proj.jx=proj.jx.filter(j=>!(j.r===proj.act&&j.s===2));save();junctions(null,true)})),l.length>0&&vh,l.length>0&&vis,l.length>0&&out);
+ $('sheet').scrollTop=y;if(focus){const c=[...$('sheet').querySelectorAll('.tc')].find(c=>+c.dataset.m===focus.m);if(c){if(out.contains(c))out.open=true;c.scrollIntoView({block:'center'});c.classList.add('hit')}}}
 function stages(focus,keep){if(!keep){tidy();close()}
  if(!total)return sheet('Teilabschnitte',el('p',{textContent:'Zuerst eine GPX-Datei laden. Danach lässt sich die Strecke in Teilabschnitte teilen.'}),el('div',{className:'row'},btn('GPX-Datei laden',()=>pickFile('gpx'),'b p')));
  const up=climb(0,total),hp=summit();
