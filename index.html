@@ -926,7 +926,7 @@ const EMOJIS=['📍','⭐','❤️','👍','❓','⚠️','🚧','⛔','🅿️'
 const COLORS={Rot:'#d8232a',Orange:'#f07d00',Gelb:'#ffd500','Grün':'#2e9e45',Blau:'#1769c2',Violett:'#8a3fa8',Schwarz:'#222222',Weiss:'#ffffff'};
 const BASES=[['ch.swisstopo.pixelkarte-grau','Landeskarte grau'],['ch.swisstopo.pixelkarte-farbe','Landeskarte farbig'],['ch.swisstopo.swissimage','Luftbild']];
 const OVERS=[['ch.swisstopo.swisstlm3d-wanderwege','Wanderwege'],['ch.astra.veloland','Veloland Schweiz'],['ch.bav.haltestellen-oev','öV-Haltestellen']];
-const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'',version:'1.29',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
+const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'',version:'1.31',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
 const POS_TOL=10; // Meter, ab denen eine Position als verschoben gilt
 // =====================================================================
 const NORES=new Set(SIGNS.find(g=>g[0]==='Distanzen')[1].map(x=>x[0])); // Start, Ziel, Distanzen und höchster Punkt ohne Reserve
@@ -1133,7 +1133,7 @@ const make=(p,done)=>{const o=clean({planned:true,r:proj.act,color:set.color[p.t
 const tick=(o,on)=>{o.done=on;if(on){o.doneAt=Date.now();o.doneBy=me.name;if(o.iqty==null)o.iqty=o.qty}else{o.doneAt=0;o.doneBy='';o.iqty=null;o.ilat=o.ilng=null}o.up=Date.now()};
 const place=(lat,lng)=>{const many=tool==='sign'&&set.many,l=many?set.signs.filter(k=>Object.hasOwn(SN,k)):[set.sign];if(!l.length)return toast('Bitte zuerst ein oder mehrere Schilder auswählen.');const grp=l.length>1?nid():'',os=l.map(k=>make({type:tool,sign:k,lat,lng,grp},isF())),o=os[0];save();
  const undo=()=>{if(os.some(x=>x.id===openId))close();os.forEach(x=>{x.del=true;touch(x)});redraw()},msg=os.length>1?`Schilder gesetzt: ${os.length}`:`${name(o)} gesetzt`;
- if(docked()&&!$('sheet').hidden){edit(o.id);toast(msg,'Rückgängig',undo)}else{drawMark(o);profile();toast(msg,'Bearbeiten',()=>edit(o.id),'Rückgängig',undo)}};
+ if(docked()){edit(o.id);map.panInside(posOf(o),{padding:[50,50]});toast(msg,'Rückgängig',undo)}else{drawMark(o);profile();toast(msg,'Bearbeiten',()=>edit(o.id),'Rückgängig',undo)}};
 map.on('click',e=>{const{lat,lng}=e.latlng;if(!tool||(!docked()&&!$('sheet').hidden)){$('hits').hidden=true;close();return}
  if(cut(tool)){const i=tool==='move'?proj.stages.findIndex(q=>q.id===moveId):-1,a=i<0?0:from(i),z=i<0?total:proj.stages[i+1]?.end??total,n=near(lat,lng,a,z),m=Math.max(a,Math.min(z,n.m)),px=map.latLngToContainerPoint(at(m)).distanceTo(e.containerPoint),u=snap();
   if(px>40)return toast(i<0?'Bitte näher an der Strecke tippen.':'Bitte zwischen den beiden Nachbargrenzen auf die Strecke tippen.');
@@ -1507,10 +1507,10 @@ function helpers(){tidy();close();let tel=false;const url=location.protocol==='h
   if(ok)try{await navigator.share({files:[f],title:proj.name});return}catch(e){if(e.name==='AbortError')return}
   down(t,'projekt','txt','text/plain');toast('Teilen geht auf diesem Gerät nicht. Die Datei wurde gesichert und lässt sich von Hand verschicken.')};
  const names=proj.people.filter(p=>p.name.trim()).length;
- sheet('An Helfer senden',el('p',{style:'margin:0',textContent:'Die Datei enthält alles: Strecke, Schilder, Notizen, Teilabschnitte, Teams und Material. Spätere Änderungen gelangen nicht automatisch zu den Helfern.'}),
+ sheet('An Personen senden',el('p',{style:'margin:0',textContent:'Die Datei enthält alles: Strecke, Schilder, Notizen, Teilabschnitte, Teams und Material. Spätere Änderungen werden nicht automatisch übermittelt.'}),
   proj.people.length>0&&check('h-tel','Mit Telefonnummern',false,v=>tel=v),proj.people.length>0&&el('p',{className:'meta',style:'margin:0',textContent:names?`Namen der erfassten Personen sind immer dabei (${names}).`:'Ohne Häkchen bleiben die Nummern auf diesem Gerät.'}),
   el('div',{className:'row'},btn('Datei senden',go,'b p'),btn('Zurück',share)),
-  el('h3',{textContent:'So öffnen es die Helfer'}),el('ol',{style:'margin:6px 0 0;padding-left:20px'},...['Datei auf dem Handy speichern.','Streckenplaner öffnen und auf «Strecke» tippen.','«Datei öffnen» wählen und die Datei antippen.'].map(t=>el('li',{textContent:t}))),
+  el('h3',{textContent:'So wird die Datei geöffnet'}),el('ol',{style:'margin:6px 0 0;padding-left:20px'},...['Datei auf dem Handy speichern.','Streckenplaner öffnen und auf «Strecke» tippen.','«Datei öffnen» wählen und die Datei antippen.'].map(t=>el('li',{textContent:t}))),
   url&&el('div',{className:'row'},wa('Anleitung per WhatsApp',()=>'',()=>`Streckenplaner: ${url}\n1. Die Projektdatei auf dem Handy speichern.\n2. Den Link öffnen und auf «Strecke» tippen.\n3. «Datei öffnen» wählen und die Datei antippen.`)))}
 // Punkt auf der Strecke mit Höhe
 const atE=m=>{const i=idx(m),a=track[i][2],b=track[i+1]?.[2]??a;return[...at(m),a==null?null:Math.round((+a+(b-a)*(m-cum[i])/((cum[i+1]-cum[i])||1))*10)/10]};
@@ -1552,7 +1552,7 @@ function project(){tidy();close();
   total&&el('div',{className:'row',style:'margin-top:8px'},...(two()?[btn('Überschneidungen',()=>crossing(),'b p'),btn('Strecke 2 entfernen',dropSecond,'b d')]:[btn('Strecke 2 dazuladen',()=>pickFile('gpx2'))]))]),
   el('div',{className:'row',style:'border-top:1px solid var(--line);padding-top:12px;margin-top:20px'},btn('Neue Strecke',async()=>{if(!await keep())return;const u=snap(),k0={teams:proj.teams,people:proj.people,mats:proj.mats};proj=cleanProj(k0);track=[];alt.track=[];prep();save();saveTrack();redraw();project();toast('Neue Strecke angelegt','Rückgängig',()=>{u();project()})},'b d')))}
 function share(){tidy();close();
- sheet('Senden und exportieren',el('div',{className:'opts'},...[['An Helfer senden','Alles in einer Datei, zum Beispiel per WhatsApp',helpers],total&&['Für Garmin','Strecke mit Pfeilen und Warnungen als FIT-Datei',()=>garmin()],['Nachricht schreiben','Freier Text per WhatsApp',message]].filter(Boolean).map(([t,d,f])=>el('button',{type:'button',className:'optb',onclick:f},el('b',{textContent:t}),el('span',{textContent:d})))),
+ sheet('Senden und exportieren',el('div',{className:'opts'},...[['An Personen senden','Alles in einer Datei, zum Beispiel per WhatsApp',helpers],total&&['Für Garmin','Strecke mit Pfeilen und Warnungen als FIT-Datei',()=>garmin()],['Nachricht schreiben','Freier Text per WhatsApp',message]].filter(Boolean).map(([t,d,f])=>el('button',{type:'button',className:'optb',onclick:f},el('b',{textContent:t}),el('span',{textContent:d})))),
   el('h3',{textContent:'Weitere Formate'}),el('div',{className:'row',style:'margin-top:6px'},btn('Projektdatei',()=>down(JSON.stringify({...proj,track,track2:alt.track}),'projekt','json','application/json')),btn('GPX',()=>down(gpx(),'teilabschnitte','gpx','application/gpx+xml')),btn('KML',()=>down(kml(),'karte','kml','application/vnd.google-earth.kml+xml')),btn('Excel-Liste Material',csv)),
   el('p',{className:'meta',textContent:'Die Projektdatei ist deine vollständige Sicherung, mit Telefonnummern. Alle Daten liegen nur in diesem Browser.'}),el('div',{className:'row'},btn('Zurück',project)))}
 function settings(){tidy();close();
@@ -1564,7 +1564,7 @@ function impressum(){tidy();close();const I=IMPRESSUM,link=(t,h)=>el('a',{href:h
  const v=el('button',{type:'button',id:'ver',textContent:`Version ${I.version}, ${I.datum}`,onclick:()=>{if(++n>=5){n=0;ride()}}});
  sheet('Impressum',el('p',{id:'credit'},el('span',{textContent:'Idee | Konzept | Realisierung'}),el('b',{textContent:I.name})),I.adresse&&p(I.adresse),I.email&&p(link(I.email,'mailto:'+I.email)),
   el('h3',{textContent:'Karten und Daten'}),p('© Daten: ',link('swisstopo','https://www.swisstopo.admin.ch/de'),'. Ebenen von ASTRA (Veloland) und BAV (Haltestellen), bezogen über ',link('geo.admin.ch','https://www.geo.admin.ch/de'),'. Diese App ist kein Angebot des Bundes.'),
-  el('h3',{textContent:'Datenschutz'}),p('Strecken, Einträge und Kontakte bleiben in diesem Browser. Kartenausschnitte und Suchbegriffe gehen an geo.admin.ch. Gesprochenes verarbeitet der Dienst des Browsers, je nach Gerät im Internet. An WhatsApp geht nur, was du dort selbst sendest. Projektdateien enthalten die Namen der erfassten Personen, Telefonnummern nur in der Projektdatei unter «Weitere Formate» oder wenn du sie beim Senden auswählst.'),
+  el('h3',{textContent:'Datenschutz'}),p('Strecken, Einträge und Personen bleiben in diesem Browser. Kartenausschnitte und Suchbegriffe gehen an geo.admin.ch. Gesprochenes verarbeitet der Dienst des Browsers, je nach Gerät im Internet. An WhatsApp geht nur, was du dort selbst sendest. Projektdateien enthalten die Namen der erfassten Personen, Telefonnummern nur in der Projektdatei unter «Weitere Formate» oder wenn du sie beim Senden auswählst.'),
   el('h3',{textContent:'Haftung'}),p('Alle Angaben ohne Gewähr. Distanzen, Material und Signalisation vor Ort prüfen. Der Annäherungsalarm ersetzt nicht die eigene Aufmerksamkeit.'),
   el('h3',{textContent:'Software'}),p('Kartenanzeige mit ',link('Leaflet','https://leafletjs.com'),' (Lizenz BSD-2-Clause).'),
   v,el('div',{className:'row'},btn('Zurück',settings)))}
@@ -1591,7 +1591,7 @@ function team(ed='',snd=''){const y=$('sheet').hidden||$('sh')?.textContent!=='T
   return el('div',{className:'ed',id:'ed'},ks.length>1&&lab('Auftrag für','u-day'),ks.length>1&&select('u-day',[['','Beide Strecken'],...ks.map(k=>[String(k),dl(k)])],'',v=>day=v),el('p',{className:'meta',textContent:'Jede Person einzeln antippen. WhatsApp öffnet sich mit dem fertigen Text.'}),
    el('div',{className:'row'},...m.map(p=>link(pn(p)+(phone(p.phone)?'':' (Kontakt wählen)'),p.id,txt(p.id))),l.some(j=>j.s.who==='t:'+t.id)&&link('Gruppe oder anderer Kontakt','',txt(''))),el('div',{className:'row'},btn('Fertig',()=>team(),'b p')))};
  const form=t=>el('div',{className:'ed',id:'ed'},lab('Teamname','u-t'),input('u-t',t.name,v=>{t.name=v;meta()},{maxLength:60}),
-  proj.people.length>0&&el('div',{className:'f',style:'font-weight:600;margin-top:12px',textContent:'Mitglieder'}),...proj.people.map((p,i)=>{const o=proj.teams.find(q=>q.id===p.team&&q!==t);return check('u-m'+i,pn(p)+(o?` (jetzt ${tn(o)})`:''),p.team===t.id,v=>{p.team=v?t.id:'';meta();again()})}),
+  proj.people.length>0&&el('div',{className:'f',style:'font-weight:600;margin-top:12px',textContent:'Personen im Team'}),...proj.people.map((p,i)=>{const o=proj.teams.find(q=>q.id===p.team&&q!==t);return check('u-m'+i,pn(p)+(o?` (jetzt ${tn(o)})`:''),p.team===t.id,v=>{p.team=v?t.id:'';meta();again()})}),
   all.length>0&&el('div',{className:'f',style:'font-weight:600;margin-top:12px',textContent:'Teilabschnitte'}),...all.map((j,i)=>{const w=j.s.who&&j.s.who!=='t:'+t.id?whoName(j.s):'';return check('u-s'+i,(two()?dn(j.k)+': ':'')+(j.s.name||'Ohne Namen')+(w?` (jetzt ${w})`:''),j.s.who==='t:'+t.id,v=>{j.s.who=v?'t:'+t.id:'';meta();again()})}),
   el('div',{className:'row'},btn('Fertig',()=>team(),'b p'),btn('Team löschen',()=>drop('t:'+t.id,`${tn(t)} gelöscht`,()=>{proj.teams=proj.teams.filter(q=>q!==t);proj.people.forEach(p=>{if(p.team===t.id)p.team=''})}),'b d')));
  const card=t=>{const m=proj.people.filter(p=>p.team===t.id),l=all.filter(j=>j.s.who==='t:'+t.id||m.some(p=>j.s.who==='p:'+p.id)),n=l.reduce((a,j)=>a+j.n,0),d=l.reduce((a,j)=>a+j.d,0),e=ed==='t:'+t.id,q=snd===t.id;
