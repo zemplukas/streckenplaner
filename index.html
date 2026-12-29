@@ -926,7 +926,7 @@ const EMOJIS=['📍','⭐','❤️','👍','❓','⚠️','🚧','⛔','🅿️'
 const COLORS={Rot:'#d8232a',Orange:'#f07d00',Gelb:'#ffd500','Grün':'#2e9e45',Blau:'#1769c2',Violett:'#8a3fa8',Schwarz:'#222222',Weiss:'#ffffff'};
 const BASES=[['ch.swisstopo.pixelkarte-grau','Landeskarte grau'],['ch.swisstopo.pixelkarte-farbe','Landeskarte farbig'],['ch.swisstopo.swissimage','Luftbild']];
 const OVERS=[['ch.swisstopo.swisstlm3d-wanderwege','Wanderwege'],['ch.astra.veloland','Veloland Schweiz'],['ch.bav.haltestellen-oev','öV-Haltestellen']];
-const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'',version:'1.31',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
+const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'',version:'1.32',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
 const POS_TOL=10; // Meter, ab denen eine Position als verschoben gilt
 // =====================================================================
 const NORES=new Set(SIGNS.find(g=>g[0]==='Distanzen')[1].map(x=>x[0])); // Start, Ziel, Distanzen und höchster Punkt ohne Reserve
@@ -1133,7 +1133,7 @@ const make=(p,done)=>{const o=clean({planned:true,r:proj.act,color:set.color[p.t
 const tick=(o,on)=>{o.done=on;if(on){o.doneAt=Date.now();o.doneBy=me.name;if(o.iqty==null)o.iqty=o.qty}else{o.doneAt=0;o.doneBy='';o.iqty=null;o.ilat=o.ilng=null}o.up=Date.now()};
 const place=(lat,lng)=>{const many=tool==='sign'&&set.many,l=many?set.signs.filter(k=>Object.hasOwn(SN,k)):[set.sign];if(!l.length)return toast('Bitte zuerst ein oder mehrere Schilder auswählen.');const grp=l.length>1?nid():'',os=l.map(k=>make({type:tool,sign:k,lat,lng,grp},isF())),o=os[0];save();
  const undo=()=>{if(os.some(x=>x.id===openId))close();os.forEach(x=>{x.del=true;touch(x)});redraw()},msg=os.length>1?`Schilder gesetzt: ${os.length}`:`${name(o)} gesetzt`;
- if(docked()){edit(o.id);map.panInside(posOf(o),{padding:[50,50]});toast(msg,'Rückgängig',undo)}else{drawMark(o);profile();toast(msg,'Bearbeiten',()=>edit(o.id),'Rückgängig',undo)}};
+ if(docked()||(isF()&&o.type!=='sign')){edit(o.id);if(docked())map.panInside(posOf(o),{padding:[50,50]});toast(msg,'Rückgängig',undo)}else{drawMark(o);profile();toast(msg,'Bearbeiten',()=>edit(o.id),'Rückgängig',undo)}};
 map.on('click',e=>{const{lat,lng}=e.latlng;if(!tool||(!docked()&&!$('sheet').hidden)){$('hits').hidden=true;close();return}
  if(cut(tool)){const i=tool==='move'?proj.stages.findIndex(q=>q.id===moveId):-1,a=i<0?0:from(i),z=i<0?total:proj.stages[i+1]?.end??total,n=near(lat,lng,a,z),m=Math.max(a,Math.min(z,n.m)),px=map.latLngToContainerPoint(at(m)).distanceTo(e.containerPoint),u=snap();
   if(px>40)return toast(i<0?'Bitte näher an der Strecke tippen.':'Bitte zwischen den beiden Nachbargrenzen auf die Strecke tippen.');
