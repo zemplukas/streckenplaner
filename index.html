@@ -926,7 +926,7 @@ const EMOJIS=['📍','⭐','❤️','👍','❓','⚠️','🚧','⛔','🅿️'
 const COLORS={Rot:'#d8232a',Orange:'#f07d00',Gelb:'#ffd500','Grün':'#2e9e45',Blau:'#1769c2',Violett:'#8a3fa8',Schwarz:'#222222',Weiss:'#ffffff'};
 const BASES=[['ch.swisstopo.pixelkarte-grau','Landeskarte grau'],['ch.swisstopo.pixelkarte-farbe','Landeskarte farbig'],['ch.swisstopo.swissimage','Luftbild']];
 const OVERS=[['ch.swisstopo.swisstlm3d-wanderwege','Wanderwege'],['ch.astra.veloland','Veloland Schweiz'],['ch.bav.haltestellen-oev','öV-Haltestellen']];
-const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'',version:'1.32',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
+const IMPRESSUM={name:'Lukas Zemp / Biosphäre Outdoor',adresse:'',email:'',version:'1.33',datum:'29.12.2026'}; // adresse und email erscheinen, sobald sie ausgefüllt sind
 const POS_TOL=10; // Meter, ab denen eine Position als verschoben gilt
 // =====================================================================
 const NORES=new Set(SIGNS.find(g=>g[0]==='Distanzen')[1].map(x=>x[0])); // Start, Ziel, Distanzen und höchster Punkt ohne Reserve
@@ -1280,11 +1280,14 @@ const signsOf=(q,foot)=>{const br=q.br.filter(b=>foot||b.c<FOOT),l=[];if(!br.len
 let JX=null;const ghost=L.layerGroup().addTo(map);
 const jAt=q=>j=>j.r===proj.act&&dist([j.lat,j.lng],q.p)<12;
 // Vor v1.25 übernommene Kreuzungen (ohne u) nochmals zeigen, damit fehlende Pfeile rauf ergänzt werden können
-const jState=q=>{const j=proj.jx.find(jAt(q));return j&&(j.s===2||j.u)?j.s:0};
+// Übernommen gilt nur, solange dort noch ein Pfeil oder X steht. Sind alle gelöscht, wird die Kreuzung wieder vorgeschlagen
+const jMine=()=>live().filter(o=>o.type==='sign'&&(o.sign==='x'||ARW.test(o.sign))&&(o.r===proj.act||o.b));
+const jHas=(s,mine)=>mine.some(o=>(o.sign==='x')===(s.sign==='x')&&dist([o.lat,o.lng],[s.lat,s.lng])<15);
+const jState=q=>{const j=proj.jx.find(jAt(q));return!j?0:j.s===2?2:j.u&&jMine().some(o=>dist([o.lat,o.lng],q.p)<25)?1:0};
 const jList=()=>JX&&JX.t===track?JX.l.filter(q=>q.s.length&&!jState(q)):[];
 // Schilder, die schon stehen oder am gleichen Tag die andere Strecke sperren würden, fallen weg
-const jSigns=()=>{const mine=live().filter(o=>o.type==='sign'&&(o.sign==='x'||ARW.test(o.sign))&&(o.r===proj.act||o.b)),day=two()&&sameDay();let had=0;
- for(const q of JX.l){const l=signsOf(q,JX.foot);q.s=l.filter(s=>!mine.some(o=>(o.sign==='x')===(s.sign==='x')&&dist([o.lat,o.lng],[s.lat,s.lng])<15)&&!(day&&s.sign==='x'&&on(1-proj.act,()=>near(s.lat,s.lng).d<JT))).map(s=>({...s,on:true}));if(l.length&&!q.s.length)had++}JX.had=had;let n=0;JX.l.forEach(q=>q.n=q.s.length&&!jState(q)?++n:0)};
+const jSigns=()=>{const mine=jMine(),day=two()&&sameDay();let had=0;
+ for(const q of JX.l){const l=signsOf(q,JX.foot);q.s=l.filter(s=>!jHas(s,mine)&&!(day&&s.sign==='x'&&on(1-proj.act,()=>near(s.lat,s.lng).d<JT))).map(s=>({...s,on:true}));if(l.length&&!q.s.length)had++}JX.had=had;let n=0;JX.l.forEach(q=>q.n=q.s.length&&!jState(q)?++n:0)};
 const drawGhost=()=>{ghost.clearLayers();if(isF())return;for(const q of jList()){const t=`Kreuzung ${q.n}`;q.mk=L.marker(q.p,{zIndexOffset:1500,title:t,alt:t,icon:L.divIcon({className:'gj',html:el('div',{textContent:q.n}),iconSize:[26,26],iconAnchor:[13,46]})}).on('click',()=>{if(!tool)junctions(q)}).addTo(ghost);
  if(!q.off)for(const s of q.s)if(s.on)L.marker([s.lat,s.lng],{title:'Vorschlag: '+SN[s.sign],alt:'Vorschlag: '+SN[s.sign],opacity:.6,icon:L.divIcon({className:'gh',html:svg(signSvg(s.sign)),iconSize:[28,28]})}).on('click',()=>{if(!tool)junctions(q)}).addTo(ghost)}};
 const jTake=(l,s)=>{const u=snap();let n=0;for(const q of l){if(s===1)for(const g of q.s)if(g.on){make({type:'sign',sign:g.sign,lat:g.lat,lng:g.lng,tm:g.tm},false);n++}proj.jx=proj.jx.filter(j=>!jAt(q)(j));proj.jx.push({r:proj.act,lat:q.p[0],lng:q.p[1],s,u:1})}save();redraw();junctions(null,true);toast(s===1?`Schilder gesetzt: ${n}`:'Vorschlag abgelehnt','Rückgängig',()=>{u();if(!$('sheet').hidden&&$('sh')?.textContent==='Kreuzungen')junctions(null,true)})};
@@ -1300,7 +1303,7 @@ async function jSearch(id,foot){const t=track,s=proj.stages.findIndex(x=>x.id===
 let jSplit=null,jOpen=false;map.on('moveend resize',()=>{if(jSplit&&$('j-vis'))jSplit()});
 function junctions(focus,keep){const y=keep?$('sheet').scrollTop:0;if(!keep)tidy();close();if(!total)return stages();
  const ok=JX&&JX.t===track,l=jList(),all=l.flatMap(q=>q.s.filter(s=>s.on)),x=all.filter(s=>s.sign==='x').length;let id=ok?JX.id:'',foot=ok?JX.foot:true;drawGhost();
- const decl=proj.jx.filter(j=>j.r===proj.act&&j.s===2).length;
+ const decl=proj.jx.filter(j=>j.r===proj.act&&j.s===2).length,mine=jMine(),part1=ok?JX.l.filter(q=>jState(q)===1&&q.s.some(s=>!jHas(s,mine))):[];
  const card=q=>{const c=el('section',{className:'jr'}),hi=v=>q.mk?.getElement()?.classList.toggle('hi',v),t=`${q.br.length>1||!q.br.length?'Kreuzung':'Abzweigung'} ${q.n}`;c.dataset.m=q.m;c.onmouseenter=()=>hi(true);c.onmouseleave=()=>hi(false);c.addEventListener('focusin',()=>hi(true));c.addEventListener('focusout',()=>hi(false));
   const box=el('input',{type:'checkbox',checked:!q.off,'aria-label':t+' mitnehmen',onchange:()=>{q.off=!box.checked;c.classList.toggle('off',q.off);drawGhost();sum();jSplit()}}),no=btn('×',()=>jTake([q],2),'b x');no.setAttribute('aria-label',t+' ablehnen');no.title='Ablehnen';c.classList.toggle('off',!!q.off);
   c.append(el('label',{className:'jc'},box),el('button',{type:'button',className:'jm',title:t+' auf der Karte zeigen',onclick:()=>{if(!docked())close();else map.once('moveend',()=>setTimeout(()=>c.scrollIntoView({block:'nearest'}),0));map.setView(q.p,18)}},el('span',{className:'jn',textContent:q.n}),`km ${(q.m/1000).toFixed(2)}`),
@@ -1319,6 +1322,7 @@ function junctions(focus,keep){const y=keep?$('sheet').scrollTop:0;if(!keep)tidy
   l.length>0&&info,ok&&JX.had>0&&el('p',{className:'meta',textContent:`Schon beschildert: ${JX.had}. Deine bestehenden Schilder bleiben unverändert.`}),
   l.length>0&&el('p',{className:'meta',textContent:'Brücken, enge Parallelwege und ungenaue GPX-Tracks können zu Fehlern führen. Bitte durchsehen und den Standort im Gelände anpassen.'}),
   l.length>0&&el('div',{className:'row'},vb,ab,btn('Vorschau beenden',()=>{JX=null;drawGhost();close()})),
+  part1.length>0&&el('div',{className:'row'},btn(`Fehlende Schilder wieder vorschlagen (${part1.length})`,()=>{proj.jx=proj.jx.filter(j=>!part1.some(q=>jAt(q)(j)));save();jSigns();junctions(null,true)})),
   decl>0&&el('div',{className:'row'},btn(`Abgelehnte wieder zeigen (${decl})`,()=>{proj.jx=proj.jx.filter(j=>!(j.r===proj.act&&j.s===2));save();junctions(null,true)})),l.length>0&&vh,l.length>0&&vis,l.length>0&&out);
  $('sheet').scrollTop=y;if(focus){const c=[...$('sheet').querySelectorAll('.jr')].find(c=>+c.dataset.m===focus.m);if(c){if(out.contains(c))out.open=true;c.scrollIntoView({block:'center'});c.classList.add('hit')}}}
 function stages(focus,keep){if(!keep){tidy();close()}
